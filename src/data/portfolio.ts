@@ -23,12 +23,19 @@ export interface ProjectItem {
   subtitle: string;
   year: string;
   category: string;
+  /** Compact uppercase badge shown inside the card preview header (defaults to `category`) */
+  badge?: string;
+  /** Preview screenshot path under `public/images/...` */
+  image?: string;
   stack: string[];
+  /** Curated icon subset shown on the project card footer (defaults to first 6 of `stack`) */
+  previewIcons?: string[];
   summary: string;
   highlights: string[];
   architecture: ArchitectureNode[];
   securityAndData: string[];
   repoUrl?: string;
+  liveUrl?: string;
 }
 
 export interface SkillGroup {
@@ -93,6 +100,15 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "AI-Generated Interview Reports",
     year: "2026",
     category: "Full-Stack · GenAI",
+    badge: "GENAI · WEB APP",
+    previewIcons: [
+      "React 19",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Google Gemini",
+      "Zod",
+    ],
     stack: [
       "Node.js",
       "Express 5",
@@ -156,6 +172,15 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Full-Stack Event Booking Platform",
     year: "2026",
     category: "MERN · Role-Based Systems",
+    badge: "MERN · WEB APP",
+    previewIcons: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+    ],
     stack: [
       "MongoDB",
       "Express.js",
