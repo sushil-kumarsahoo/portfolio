@@ -117,7 +117,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             {project.summary}
           </p>
 
-          <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+          <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
             {stackIcons.map((tech) => (
               <TechIcon key={tech} name={tech} />
             ))}

@@ -10,7 +10,7 @@ import Jwt from "@thesvg/react/jwt";
 import Mongodb from "@thesvg/react/mongodb";
 import Mysql from "@thesvg/react/mysql";
 import Nextdotjs from "@thesvg/react/nextdotjs";
-import Nodejs from "@thesvg/react/nodejs";
+import Nodedotjs from "@thesvg/react/nodedotjs";
 import Postgresql from "@thesvg/react/postgresql";
 import Puppeteer from "@thesvg/react/puppeteer";
 import ReactIcon from "@thesvg/react/react";
@@ -25,7 +25,7 @@ interface TechIconProps {
   className?: string;
 }
 
-const ICON_CLASS = "h-[18px] w-[18px]";
+const ICON_CLASS = "h-5 w-5";
 
 const TECH_ICON_RENDERERS: Record<string, (cls: string) => ReactNode> = {
   react: (cls) => (
@@ -34,8 +34,14 @@ const TECH_ICON_RENDERERS: Record<string, (cls: string) => ReactNode> = {
       <ReactIcon variant="dark" className={`${cls} hidden dark:block`} aria-hidden="true" />
     </>
   ),
-  nodejs: (cls) => <Nodejs className={cls} aria-hidden="true" />,
-  express: (cls) => <Express variant="mono" className={cls} aria-hidden="true" />,
+  nodejs: (cls) => <Nodedotjs className={cls} aria-hidden="true" />,
+  express: (cls) => (
+    <span
+      className={`${cls} inline-flex items-center justify-center rounded-[3px] border border-fg/65 text-fg`}
+    >
+      <Express variant="mono" className="h-[14px] w-[14px]" aria-hidden="true" />
+    </span>
+  ),
   mongodb: (cls) => (
     <Mongodb className={`${cls} brightness-95 dark:brightness-100`} aria-hidden="true" />
   ),
@@ -100,7 +106,6 @@ export function TechIcon({ name, className = "" }: TechIconProps) {
   if (!renderIcon) {
     return (
       <span
-        title={name}
         className={`inline-flex h-5 items-center rounded border border-border bg-surface px-1.5 font-mono text-[10px] font-medium text-fg-muted ${className}`}
       >
         {name}
@@ -110,11 +115,20 @@ export function TechIcon({ name, className = "" }: TechIconProps) {
 
   return (
     <span
-      title={name}
+      role="img"
       aria-label={name}
-      className={`inline-flex h-6 w-6 items-center justify-center rounded-md text-fg transition-transform duration-150 hover:scale-110 ${className}`}
+      className={`group/icon relative inline-flex h-6 w-6 items-center justify-center rounded-md text-fg ${className}`}
     >
-      {renderIcon(ICON_CLASS)}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-fg px-2.5 py-1 font-sans text-[11px] font-medium leading-none tracking-tight text-bg opacity-0 shadow-md transition-all duration-150 group-hover/icon:translate-y-0 group-hover/icon:opacity-100"
+      >
+        {name}
+        <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-fg" />
+      </span>
+      <span className="inline-flex items-center justify-center transition-transform duration-150 group-hover/icon:scale-110">
+        {renderIcon(ICON_CLASS)}
+      </span>
     </span>
   );
 }
