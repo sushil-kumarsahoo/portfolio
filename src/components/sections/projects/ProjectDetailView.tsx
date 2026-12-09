@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Globe,
   Layers,
   ShieldCheck,
 } from "lucide-react";
@@ -81,6 +83,14 @@ export function ProjectDetailView({
               <Tag size="sm" tabular>
                 {project.year}
               </Tag>
+              {project.liveUrl && (
+                <ExternalLinkPill
+                  href={project.liveUrl}
+                  label="Live"
+                  icon={<Globe className="h-3.5 w-3.5" />}
+                  size="sm"
+                />
+              )}
               {project.repoUrl && (
                 <ExternalLinkPill
                   href={project.repoUrl}
@@ -102,6 +112,21 @@ export function ProjectDetailView({
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-fg-muted">
             {project.summary}
           </p>
+
+          {project.image && (
+            <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-surface p-2 sm:p-3">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/80 bg-surface-elevated">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  sizes="(max-width: 896px) 100vw, 832px"
+                  priority
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+          )}
         </motion.div>
 
         {/* Tech Stack Section */}
