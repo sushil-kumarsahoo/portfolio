@@ -36,7 +36,7 @@ export default function ProjectsIndexPage() {
           className="mb-10"
         />
 
-        <div className="space-y-6">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
           {PROJECTS.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}
