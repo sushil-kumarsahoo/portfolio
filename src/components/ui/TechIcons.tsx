@@ -1,14 +1,20 @@
 import type { ReactNode } from "react";
+import Aws from "@thesvg/react/aws";
+import Cplusplus from "@thesvg/react/cplusplus";
+import Docker from "@thesvg/react/docker";
 import Express from "@thesvg/react/express";
 import Gemini from "@thesvg/react/gemini";
+import Git from "@thesvg/react/git";
 import Javascript from "@thesvg/react/javascript";
 import Jwt from "@thesvg/react/jwt";
 import Mongodb from "@thesvg/react/mongodb";
+import Mysql from "@thesvg/react/mysql";
 import Nextdotjs from "@thesvg/react/nextdotjs";
 import Nodejs from "@thesvg/react/nodejs";
 import Postgresql from "@thesvg/react/postgresql";
 import Puppeteer from "@thesvg/react/puppeteer";
 import ReactIcon from "@thesvg/react/react";
+import Redis from "@thesvg/react/redis";
 import TailwindCss from "@thesvg/react/tailwind-css";
 import Typescript from "@thesvg/react/typescript";
 import Vite from "@thesvg/react/vite";
@@ -50,8 +56,14 @@ const TECH_ICON_RENDERERS: Record<string, (cls: string) => ReactNode> = {
     />
   ),
   postgresql: (cls) => <Postgresql className={cls} aria-hidden="true" />,
+  mysql: (cls) => <Mysql className={cls} aria-hidden="true" />,
+  docker: (cls) => <Docker className={cls} aria-hidden="true" />,
+  aws: (cls) => <Aws className={cls} aria-hidden="true" />,
+  redis: (cls) => <Redis className={cls} aria-hidden="true" />,
   vite: (cls) => <Vite className={cls} aria-hidden="true" />,
   puppeteer: (cls) => <Puppeteer className={cls} aria-hidden="true" />,
+  git: (cls) => <Git className={cls} aria-hidden="true" />,
+  cpp: (cls) => <Cplusplus className={cls} aria-hidden="true" />,
 };
 
 function normalizeTechKey(name: string): string {
@@ -65,11 +77,17 @@ function normalizeTechKey(name: string): string {
   if (lower.includes("express")) return "express";
   if (lower.includes("mongo")) return "mongodb";
   if (lower.includes("postgres")) return "postgresql";
+  if (lower.includes("mysql")) return "mysql";
+  if (lower.includes("docker")) return "docker";
+  if (lower.includes("aws")) return "aws";
+  if (lower.includes("redis")) return "redis";
   if (lower.includes("gemini")) return "gemini";
   if (lower.includes("zod")) return "zod";
   if (lower.includes("vite")) return "vite";
   if (lower.includes("jwt")) return "jwt";
   if (lower.includes("puppeteer")) return "puppeteer";
+  if (lower === "git") return "git";
+  if (lower.includes("c++")) return "cpp";
   return lower;
 }
 
