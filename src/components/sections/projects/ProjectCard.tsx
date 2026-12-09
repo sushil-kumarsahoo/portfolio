@@ -1,13 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
-import { ExternalLinkPill } from "@/components/ui/ExternalLinkPill";
-import { EASE_EDITORIAL, ScrollCard } from "@/components/ui/MotionPrimitives";
-import { Tag } from "@/components/ui/Tag";
+import { ScrollCard } from "@/components/ui/MotionPrimitives";
+import { TechIcon } from "@/components/ui/TechIcons";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -15,97 +14,116 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  const stackIcons = project.previewIcons ?? project.stack.slice(0, 6);
+
   return (
-    <ScrollCard>
-      <motion.article
-        whileHover={{ y: -2 }}
-        transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-        className="group rounded-2xl border border-border bg-surface-elevated p-5 transition-all hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.08)] sm:p-7"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 font-mono text-xs text-fg-faint">
-            <span className="tabular-nums">0{index + 1}</span>
-            <span aria-hidden="true">/</span>
-            <span>{project.category}</span>
-          </div>
-          <Tag size="sm" tabular>
-            {project.year}
-          </Tag>
-        </div>
-
-        <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            <h3 className="text-lg font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-fg sm:text-xl">
-              {project.title}
-            </h3>
-            <p className="mt-0.5 text-sm font-medium text-fg-muted">
-              {project.subtitle}
-            </p>
-          </Link>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="btn-tactile group/btn inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <span>View Project</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 text-fg-muted transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:text-fg"
-                aria-hidden="true"
-              />
-            </Link>
-            {project.repoUrl && (
-              <ExternalLinkPill
-                href={project.repoUrl}
-                label="GitHub"
-                ariaLabel={`View GitHub profile for ${project.title}`}
-                icon={<GitHubIcon className="h-3.5 w-3.5" />}
-                size="sm"
-              />
-            )}
-          </div>
-        </div>
-
+    <ScrollCard className="flex h-full flex-col">
+      <article className="flex h-full flex-col">
+        {/* Top visual showcase container */}
         <Link
           href={`/projects/${project.slug}`}
-          className="mt-4 block text-sm leading-relaxed text-fg-muted"
+          className="group block rounded-2xl border border-border bg-surface p-3.5 transition-all duration-300 hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.09)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:hover:shadow-[0_16px_38px_-16px_rgba(0,0,0,0.6)] sm:p-4"
         >
-          {project.summary}
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] font-medium text-fg-faint tabular-nums">
+              0{index + 1}
+            </span>
+            <span className="rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-fg-muted">
+              {project.badge ?? project.category}
+            </span>
+          </div>
+
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/80 bg-surface-elevated shadow-xs">
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={`${project.title} showcase screenshot`}
+                fill
+                sizes="(max-width: 768px) 100vw, 440px"
+                className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+              />
+            ) : (
+              <div className="flex h-full flex-col justify-between p-4 font-mono text-xs sm:p-5">
+                <div className="space-y-2.5">
+                  <div className="text-[11px] text-fg-faint">
+                    {project.subtitle}
+                  </div>
+                  <ul className="space-y-1.5 text-[11.5px] leading-snug text-fg-muted">
+                    {project.architecture.map((node) => (
+                      <li key={node.step} className="flex items-baseline gap-2">
+                        <span className="text-fg-faint tabular-nums">
+                          {node.step}.
+                        </span>
+                        <span className="truncate">{node.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="border-t border-border/70 pt-2 text-[10.5px] text-fg-faint transition-colors group-hover:text-fg-muted">
+                  Architecture &amp; implementation →
+                </div>
+              </div>
+            )}
+          </div>
         </Link>
 
-        <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-border pt-5 sm:grid-cols-2 lg:grid-cols-4">
-          {project.architecture.map((node, stepIdx) => (
-            <motion.div
-              key={node.step}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.36,
-                delay: stepIdx * 0.06,
-                ease: EASE_EDITORIAL,
-              }}
-              className="rounded-xl border border-border bg-surface p-3.5 transition-colors group-hover:border-border-strong/60"
+        {/* Below-card details */}
+        <div className="mt-4 flex flex-1 flex-col px-0.5">
+          <div className="flex items-start justify-between gap-3">
+            <Link
+              href={`/projects/${project.slug}`}
+              className="text-base font-semibold tracking-[-0.015em] text-fg transition-colors hover:text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[17px]"
             >
-              <div className="font-mono text-[10px] font-medium text-fg-faint tabular-nums">
-                STEP {node.step}
-              </div>
-              <div className="mt-1 text-xs font-medium text-fg">
-                {node.title}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              {project.title}
+            </Link>
 
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <Tag key={tech}>{tech}</Tag>
-          ))}
+            <div className="flex shrink-0 items-center gap-2 pt-0.5 text-fg-faint">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open live site for ${project.title}`}
+                  title="Live site"
+                  className="rounded p-0.5 transition-colors hover:text-fg"
+                >
+                  <Globe className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open GitHub for ${project.title}`}
+                  title="GitHub"
+                  className="rounded p-0.5 transition-colors hover:text-fg"
+                >
+                  <GitHubIcon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+              <Link
+                href={`/projects/${project.slug}`}
+                aria-label={`Inspect details for ${project.title}`}
+                title="Inspect project"
+                className="rounded p-0.5 transition-all hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-fg"
+              >
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
+            {project.summary}
+          </p>
+
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+            {stackIcons.map((tech) => (
+              <TechIcon key={tech} name={tech} />
+            ))}
+          </div>
         </div>
-      </motion.article>
+      </article>
     </ScrollCard>
   );
 }
