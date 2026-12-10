@@ -12,9 +12,11 @@ import Mysql from "@thesvg/react/mysql";
 import Nextdotjs from "@thesvg/react/nextdotjs";
 import Nodedotjs from "@thesvg/react/nodedotjs";
 import Postgresql from "@thesvg/react/postgresql";
+import Prisma from "@thesvg/react/prisma";
 import Puppeteer from "@thesvg/react/puppeteer";
 import ReactIcon from "@thesvg/react/react";
 import Redis from "@thesvg/react/redis";
+import Socketdotio from "@thesvg/react/socketdotio";
 import TailwindCss from "@thesvg/react/tailwind-css";
 import Typescript from "@thesvg/react/typescript";
 import Vite from "@thesvg/react/vite";
@@ -62,10 +64,14 @@ const TECH_ICON_RENDERERS: Record<string, (cls: string) => ReactNode> = {
     />
   ),
   postgresql: (cls) => <Postgresql className={cls} aria-hidden="true" />,
+  prisma: (cls) => <Prisma variant="mono" className={cls} aria-hidden="true" />,
   mysql: (cls) => <Mysql className={cls} aria-hidden="true" />,
   docker: (cls) => <Docker className={cls} aria-hidden="true" />,
   aws: (cls) => <Aws className={cls} aria-hidden="true" />,
   redis: (cls) => <Redis className={cls} aria-hidden="true" />,
+  socketio: (cls) => (
+    <Socketdotio variant="mono" className={cls} aria-hidden="true" />
+  ),
   vite: (cls) => <Vite className={cls} aria-hidden="true" />,
   puppeteer: (cls) => <Puppeteer className={cls} aria-hidden="true" />,
   git: (cls) => <Git className={cls} aria-hidden="true" />,
@@ -83,10 +89,12 @@ function normalizeTechKey(name: string): string {
   if (lower.includes("express")) return "express";
   if (lower.includes("mongo")) return "mongodb";
   if (lower.includes("postgres")) return "postgresql";
+  if (lower.includes("prisma")) return "prisma";
   if (lower.includes("mysql")) return "mysql";
   if (lower.includes("docker")) return "docker";
   if (lower.includes("aws")) return "aws";
   if (lower.includes("redis")) return "redis";
+  if (lower.includes("socket")) return "socketio";
   if (lower.includes("gemini")) return "gemini";
   if (lower.includes("zod")) return "zod";
   if (lower.includes("vite")) return "vite";
