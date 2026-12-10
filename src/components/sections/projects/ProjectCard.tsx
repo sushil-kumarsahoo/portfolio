@@ -22,7 +22,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Top visual showcase container */}
         <Link
           href={`/projects/${project.slug}`}
-          className="group block rounded-2xl border border-border bg-surface p-3.5 transition-all duration-300 hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.09)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:hover:shadow-[0_16px_38px_-16px_rgba(0,0,0,0.6)] sm:p-4"
+          className="group relative block overflow-hidden rounded-2xl border border-border bg-surface px-3.5 pt-3.5 pb-0 transition-[box-shadow,border-color] duration-300 hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.09)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:hover:shadow-[0_16px_38px_-16px_rgba(0,0,0,0.6)] sm:px-4 sm:pt-4 sm:pb-0"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-medium text-fg-faint tabular-nums">
@@ -33,7 +33,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </span>
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/80 bg-surface-elevated shadow-xs">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl border-x border-t border-border/80 bg-surface-elevated shadow-xs">
             {project.image ? (
               <Image
                 src={project.image}
@@ -43,7 +43,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
               />
             ) : (
-              <div className="flex h-full flex-col justify-between p-4 font-mono text-xs sm:p-5">
+              <div className="flex h-full flex-col justify-between p-4 pb-6 font-mono text-xs sm:p-5 sm:pb-7">
                 <div className="space-y-2.5">
                   <div className="text-[11px] text-fg-faint">
                     {project.subtitle}
@@ -65,6 +65,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               </div>
             )}
           </div>
+
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface via-surface/65 to-transparent ${
+              project.image ? "h-16" : "h-6"
+            }`}
+          />
         </Link>
 
         {/* Below-card details */}
