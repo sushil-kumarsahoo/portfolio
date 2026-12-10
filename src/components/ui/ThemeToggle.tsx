@@ -20,10 +20,20 @@ function getServerSnapshot() {
   return false;
 }
 
+let themeFrameId = 0;
+
 export function toggleSiteTheme() {
   const root = document.documentElement;
   const nextIsDark = !root.classList.contains("dark");
+  cancelAnimationFrame(themeFrameId);
+  root.classList.add("theme-switching");
   root.classList.toggle("dark", nextIsDark);
+  void getComputedStyle(root).backgroundColor;
+  themeFrameId = requestAnimationFrame(() => {
+    themeFrameId = requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
+  });
   try {
     localStorage.setItem("theme", nextIsDark ? "dark" : "light");
   } catch {
