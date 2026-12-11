@@ -6,9 +6,10 @@ import type { ContributionDay } from "@/app/api/github-contributions/route";
 interface HeatmapGridProps {
   days: ContributionDay[];
   loading: boolean;
+  totalContributions: number | null;
+  live: boolean;
 }
 
-const WEEKDAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""];
 const MONTHS = [
   "Jan",
   "Feb",
@@ -48,7 +49,7 @@ function buildPlaceholderDays(): ContributionDay[] {
   return result;
 }
 
-function formatReadableDate(isoDate: string): string {
+export function formatReadableDate(isoDate: string): string {
   const parsed = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return isoDate;
   return new Intl.DateTimeFormat("en-US", {
@@ -61,7 +62,12 @@ function formatReadableDate(isoDate: string): string {
 /**
  * 53-week x 7-day GitHub contribution calendar grid with hover/focus readout.
  */
-export function HeatmapGrid({ days, loading }: HeatmapGridProps) {
+export function HeatmapGrid({
+  days,
+  loading,
+  totalContributions,
+  live,
+}: HeatmapGridProps) {
   const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
 
   const normalizedDays = useMemo(() => {
@@ -107,13 +113,13 @@ export function HeatmapGrid({ days, loading }: HeatmapGridProps) {
       <div className="no-scrollbar overflow-x-auto pb-1">
         <div className="inline-block min-w-full">
           {/* Month markers */}
-          <div className="mb-1.5 ml-8 grid auto-cols-[12px] grid-flow-col gap-[3px]">
+          <div className="mb-1.5 grid auto-cols-[10px] grid-flow-col gap-[2px] sm:auto-cols-[12px] sm:gap-[3px]">
             {weeks.map((_, weekIdx) => {
               const found = monthLabels.find((m) => m.weekIndex === weekIdx);
               return (
                 <span
                   key={weekIdx}
-                  className="font-mono text-[10px] leading-none text-fg-faint"
+                  className="font-mono text-[9px] leading-none text-fg-faint sm:text-[10px]"
                 >
                   {found ? found.label : ""}
                 </span>
@@ -121,69 +127,55 @@ export function HeatmapGrid({ days, loading }: HeatmapGridProps) {
             })}
           </div>
 
-          <div className="flex gap-2">
-            {/* Weekday labels */}
-            <div className="grid grid-rows-7 gap-[3px] pr-1">
-              {WEEKDAY_LABELS.map((day, idx) => (
-                <span
-                  key={idx}
-                  className="flex h-[12px] items-center font-mono text-[10px] leading-none text-fg-faint"
-                >
-                  {day}
-                </span>
-              ))}
-            </div>
-
-            {/* Heatmap matrix */}
-            <div
-              className={`grid auto-cols-[12px] grid-flow-col grid-rows-7 gap-[3px] ${
-                loading ? "animate-pulse" : ""
-              }`}
-            >
-              {weeks.flatMap((week, wIdx) =>
-                week.map((day, dIdx) => {
-                  if (!day) {
-                    return (
-                      <span
-                        key={`empty-${wIdx}-${dIdx}`}
-                        className="h-[12px] w-[12px]"
-                        aria-hidden="true"
-                      />
-                    );
-                  }
-
-                  const label = `${
-                    day.count === 0
-                      ? "No contributions"
-                      : `${day.count} contribution${day.count === 1 ? "" : "s"}`
-                  } on ${formatReadableDate(day.date)}`;
-
+          {/* Heatmap matrix */}
+          <div
+            className={`grid auto-cols-[10px] grid-flow-col grid-rows-7 gap-[2px] sm:auto-cols-[12px] sm:gap-[3px] ${
+              loading ? "animate-pulse" : ""
+            }`}
+          >
+            {weeks.flatMap((week, wIdx) =>
+              week.map((day, dIdx) => {
+                if (!day) {
                   return (
-                    <button
-                      key={day.date}
-                      type="button"
-                      title={label}
-                      aria-label={label}
-                      onMouseEnter={() => setHoveredDay(day)}
-                      onFocus={() => setHoveredDay(day)}
-                      onMouseLeave={() => setHoveredDay(null)}
-                      style={{ backgroundColor: LEVEL_COLORS[day.level] }}
-                      className="h-[12px] w-[12px] rounded-[3px] border border-black/[0.04] transition-transform hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-fg dark:border-white/[0.05]"
+                    <span
+                      key={`empty-${wIdx}-${dIdx}`}
+                      className="h-[10px] w-[10px] sm:h-[12px] sm:w-[12px]"
+                      aria-hidden="true"
                     />
                   );
-                })
-              )}
-            </div>
+                }
+
+                const label = `${
+                  day.count === 0
+                    ? "No contributions"
+                    : `${day.count} contribution${day.count === 1 ? "" : "s"}`
+                } on ${formatReadableDate(day.date)}`;
+
+                return (
+                  <button
+                    key={day.date}
+                    type="button"
+                    title={label}
+                    aria-label={label}
+                    onMouseEnter={() => setHoveredDay(day)}
+                    onFocus={() => setHoveredDay(day)}
+                    onMouseLeave={() => setHoveredDay(null)}
+                    style={{ backgroundColor: LEVEL_COLORS[day.level] }}
+                    className="h-[10px] w-[10px] rounded-[2px] border border-black/[0.04] transition-transform hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-fg dark:border-white/[0.05] sm:h-[12px] sm:w-[12px] sm:rounded-[3px]"
+                  />
+                );
+              })
+            )}
           </div>
         </div>
       </div>
 
       {/* Footer status & legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-xs text-fg-faint">
-        <span className="font-mono text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-fg-faint sm:gap-3 sm:text-xs">
+        <span className="font-mono text-[10.5px] sm:text-[11px]">
           {hoveredDay ? (
             <>
-              <strong className="font-medium text-fg">
+              <strong className="font-semibold text-fg">
                 {hoveredDay.count === 0
                   ? "No contributions"
                   : `${hoveredDay.count} contribution${
@@ -192,8 +184,18 @@ export function HeatmapGrid({ days, loading }: HeatmapGridProps) {
               </strong>{" "}
               on {formatReadableDate(hoveredDay.date)}
             </>
+          ) : loading ? (
+            "Loading contributions..."
+          ) : live && totalContributions !== null ? (
+            <>
+              <strong className="font-semibold text-fg tabular-nums">
+                {totalContributions.toLocaleString()}
+              </strong>{" "}
+              contributions in this period{" "}
+              <span className="ml-1 text-fg-faint/80">live</span>
+            </>
           ) : (
-            "Hover any square to inspect daily activity"
+            "GitHub activity unavailable"
           )}
         </span>
 

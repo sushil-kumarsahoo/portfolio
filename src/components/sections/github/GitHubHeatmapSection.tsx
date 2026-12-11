@@ -3,18 +3,13 @@
 import { useEffect, useState } from "react";
 import type { ContributionDay } from "@/app/api/github-contributions/route";
 import { PROFILE } from "@/data/portfolio";
-import { GitHubIcon } from "@/components/ui/BrandIcons";
-import { ExternalLinkPill } from "@/components/ui/ExternalLinkPill";
 import { ScrollCard } from "@/components/ui/MotionPrimitives";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { HeatmapGrid } from "./HeatmapGrid";
+import { HeatmapGrid, formatReadableDate } from "./HeatmapGrid";
 
 interface ContributionState {
   loading: boolean;
   available: boolean;
   totalContributions: number | null;
-  activeDays: number | null;
-  currentStreak: number | null;
   days: ContributionDay[];
 }
 
@@ -23,8 +18,6 @@ export function GitHubHeatmapSection() {
     loading: true,
     available: false,
     totalContributions: null,
-    activeDays: null,
-    currentStreak: null,
     days: [],
   });
 
@@ -49,10 +42,6 @@ export function GitHubHeatmapSection() {
             typeof data.totalContributions === "number"
               ? data.totalContributions
               : null,
-          activeDays:
-            typeof data.activeDays === "number" ? data.activeDays : null,
-          currentStreak:
-            typeof data.currentStreak === "number" ? data.currentStreak : null,
           days: Array.isArray(data.days) ? data.days : [],
         });
       } catch {
@@ -67,78 +56,49 @@ export function GitHubHeatmapSection() {
     };
   }, []);
 
-  const stats = [
-    {
-      label: "Last Year",
-      value:
-        state.available && state.totalContributions !== null
-          ? `${state.totalContributions.toLocaleString()} commits`
-          : "—",
-    },
-    {
-      label: "Active Days",
-      value:
-        state.available && state.activeDays !== null
-          ? `${state.activeDays} days`
-          : "—",
-    },
-    {
-      label: "Current Streak",
-      value:
-        state.available && state.currentStreak !== null
-          ? `${state.currentStreak} day${state.currentStreak === 1 ? "" : "s"}`
-          : "—",
-    },
-  ];
+  const dateRange =
+    state.days.length >= 2
+      ? `${formatReadableDate(state.days[0].date)} - ${formatReadableDate(
+          state.days[state.days.length - 1].date
+        )}`
+      : null;
 
   return (
-    <section id="activity" className="border-b border-border py-14 sm:py-16">
-      <SectionHeader
-        eyebrow="Open Source & Activity"
-        title="GitHub Contributions"
-        rightSlot={
-          <ExternalLinkPill
-            href={PROFILE.github}
-            label={`@${PROFILE.githubUsername}`}
-            icon={<GitHubIcon className="h-3.5 w-3.5" />}
-            size="sm"
-          />
-        }
-      />
+    <section id="activity" className="border-b border-border py-8 sm:py-12">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 sm:mb-5">
+        <h2 className="text-lg font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
+          GitHub Activity
+        </h2>
+        {dateRange && (
+          <span className="font-mono text-[11px] text-fg-faint tabular-nums sm:text-xs">
+            {dateRange}
+          </span>
+        )}
+      </div>
 
       <ScrollCard>
-        <div className="rounded-2xl border border-border bg-surface-elevated p-5 sm:p-6">
-          <div className="mb-5 grid grid-cols-3 gap-4 border-b border-border pb-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-fg-faint sm:text-[11px]">
-                  {stat.label}
-                </div>
-                <div className="mt-1 font-mono text-sm font-semibold text-fg tabular-nums sm:text-base">
-                  {state.loading ? "Loading..." : stat.value}
-                </div>
-              </div>
-            ))}
-          </div>
+        <HeatmapGrid
+          days={state.days}
+          loading={state.loading}
+          totalContributions={state.totalContributions}
+          live={state.available}
+        />
 
-          <HeatmapGrid days={state.days} loading={state.loading} />
-
-          {!state.loading && !state.available && (
-            <p className="mt-3 font-mono text-[11px] text-fg-faint">
-              Live contribution data could not be loaded right now — view full
-              activity directly on{" "}
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-border underline-offset-4 hover:text-fg"
-              >
-                {PROFILE.githubDisplay}
-              </a>
-              .
-            </p>
-          )}
-        </div>
+        {!state.loading && !state.available && (
+          <p className="mt-3 font-mono text-[11px] text-fg-faint">
+            Live contribution data could not be loaded right now — view full
+            activity directly on{" "}
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-border underline-offset-4 hover:text-fg"
+            >
+              {PROFILE.githubDisplay}
+            </a>
+            .
+          </p>
+        )}
       </ScrollCard>
     </section>
   );
