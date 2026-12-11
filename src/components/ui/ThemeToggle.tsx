@@ -20,20 +20,43 @@ function getServerSnapshot() {
   return false;
 }
 
-let themeFrameId = 0;
+let cleanupTimeoutId: ReturnType<typeof setTimeout> | undefined;
+let activeStyleEl: HTMLStyleElement | null = null;
 
 export function toggleSiteTheme() {
   const root = document.documentElement;
   const nextIsDark = !root.classList.contains("dark");
-  cancelAnimationFrame(themeFrameId);
-  root.classList.add("theme-switching");
+
+  if (cleanupTimeoutId !== undefined) {
+    clearTimeout(cleanupTimeoutId);
+  }
+  activeStyleEl?.remove();
+
+  // Disable all CSS transitions across the document until the next rendered frame completes.
+  const style = document.createElement("style");
+  style.appendChild(
+    document.createTextNode(
+      "*,*::before,*::after{-webkit-transition:none!important;-moz-transition:none!important;-o-transition:none!important;-ms-transition:none!important;transition:none!important}"
+    )
+  );
+  document.head.appendChild(style);
+  activeStyleEl = style;
+
   root.classList.toggle("dark", nextIsDark);
-  void getComputedStyle(root).backgroundColor;
-  themeFrameId = requestAnimationFrame(() => {
-    themeFrameId = requestAnimationFrame(() => {
-      root.classList.remove("theme-switching");
-    });
+
+  // Force full body style & layout flush while transition: none is active.
+  void window.getComputedStyle(document.body).backgroundColor;
+  void document.body.offsetHeight;
+
+  requestAnimationFrame(() => {
+    cleanupTimeoutId = setTimeout(() => {
+      if (activeStyleEl === style) {
+        style.remove();
+        activeStyleEl = null;
+      }
+    }, 1);
   });
+
   try {
     localStorage.setItem("theme", nextIsDark ? "dark" : "light");
   } catch {
