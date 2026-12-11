@@ -18,18 +18,18 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <Reveal
-      className={`flex flex-col justify-between gap-4 sm:flex-row sm:items-end ${className}`}
+      className={`flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4 ${className}`}
     >
       <div>
-        <p className="font-mono text-xs uppercase tracking-widest text-fg-faint">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-fg-faint sm:text-xs">
           {eyebrow}
         </p>
-        <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-fg sm:text-2xl">
+        <h2 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-fg sm:mt-1.5 sm:text-2xl">
           {title}
         </h2>
       </div>
       {rightSlot ?? (description ? (
-        <p className="text-xs text-fg-faint">{description}</p>
+        <p className="text-[11px] text-fg-faint sm:text-xs">{description}</p>
       ) : null)}
     </Reveal>
   );

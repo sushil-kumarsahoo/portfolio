@@ -22,13 +22,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Top visual showcase container */}
         <Link
           href={`/projects/${project.slug}`}
-          className="group relative block overflow-hidden rounded-2xl border border-border bg-surface px-3.5 pt-3.5 pb-0 transition-[box-shadow,border-color] duration-300 hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.09)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:hover:shadow-[0_16px_38px_-16px_rgba(0,0,0,0.6)] sm:px-4 sm:pt-4 sm:pb-0"
+          className="group relative block overflow-hidden rounded-2xl border border-border bg-surface px-3 pt-3 pb-0 transition-[box-shadow,border-color] duration-300 hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.09)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:hover:shadow-[0_16px_38px_-16px_rgba(0,0,0,0.6)] sm:px-4 sm:pt-4 sm:pb-0"
         >
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] font-medium text-fg-faint tabular-nums">
+          <div className="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
+            <span className="font-mono text-[10.5px] font-medium text-fg-faint tabular-nums sm:text-[11px]">
               0{index + 1}
             </span>
-            <span className="rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-fg-muted">
+            <span className="rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-wider text-fg-muted sm:text-[10px]">
               {project.badge ?? project.category}
             </span>
           </div>
@@ -65,21 +65,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               </div>
             )}
           </div>
-
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface via-surface/65 to-transparent ${
-              project.image ? "h-16" : "h-6"
-            }`}
-          />
         </Link>
 
         {/* Below-card details */}
-        <div className="mt-4 flex flex-1 flex-col px-0.5">
+        <div className="mt-3 flex flex-1 flex-col px-0.5 sm:mt-4">
           <div className="flex items-start justify-between gap-3">
             <Link
               href={`/projects/${project.slug}`}
-              className="text-base font-semibold tracking-[-0.015em] text-fg transition-colors hover:text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[17px]"
+              className="text-[15px] font-semibold tracking-[-0.015em] text-fg transition-colors hover:text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[17px]"
             >
               {project.title}
             </Link>
@@ -120,11 +113,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </div>
           </div>
 
-          <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
+          <p className="mt-1 text-[13px] leading-relaxed text-fg-muted sm:mt-1.5 sm:text-sm">
             {project.summary}
           </p>
 
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
+          <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-3 sm:gap-3 sm:pt-4">
             {stackIcons.map((tech) => (
               <TechIcon key={tech} name={tech} />
             ))}

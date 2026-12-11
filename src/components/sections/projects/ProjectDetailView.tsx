@@ -3,26 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Globe,
-  Layers,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { ExternalLinkPill } from "@/components/ui/ExternalLinkPill";
 import {
   EASE_EDITORIAL,
-  ParallaxGlow,
   Reveal,
   ScrollProgressBar,
-  StaggerGroup,
-  StaggerItem,
 } from "@/components/ui/MotionPrimitives";
-import { Tag } from "@/components/ui/Tag";
+import { SkillMonoIcon } from "@/components/ui/TechIcons";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface ProjectDetailViewProps {
@@ -31,6 +21,20 @@ interface ProjectDetailViewProps {
   totalCount: number;
   prevProject: ProjectItem;
   nextProject: ProjectItem;
+}
+
+function HighlightLine({ text }: { text: string }) {
+  const colonIdx = text.indexOf(": ");
+  if (colonIdx === -1) {
+    return <span>{text}</span>;
+  }
+
+  return (
+    <>
+      <span className="font-medium text-fg">{text.slice(0, colonIdx)}</span>
+      <span className="text-fg-muted"> — {text.slice(colonIdx + 2)}</span>
+    </>
+  );
 }
 
 export function ProjectDetailView({
@@ -43,10 +47,9 @@ export function ProjectDetailView({
   return (
     <div className="relative min-h-screen">
       <ScrollProgressBar />
-      <ParallaxGlow />
 
       <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-8">
           <Link
             href="/"
             scroll={false}
@@ -65,24 +68,24 @@ export function ProjectDetailView({
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-8 sm:py-14">
+        {/* Project Overview & Screenshot */}
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
-          className="border-b border-border pb-10"
+          className="border-b border-border pb-8 sm:pb-10"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 font-mono text-xs text-fg-faint">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-fg-faint sm:text-xs">
               <span className="tabular-nums">0{index + 1}</span>
               <span aria-hidden="true">/</span>
               <span>{project.category}</span>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">{project.year}</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <Tag size="sm" tabular>
-                {project.year}
-              </Tag>
               {project.liveUrl && (
                 <ExternalLinkPill
                   href={project.liveUrl}
@@ -102,131 +105,118 @@ export function ProjectDetailView({
             </div>
           </div>
 
-          <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-fg sm:text-4xl">
+          <h1 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-fg sm:mt-4 sm:text-4xl">
             {project.title}
           </h1>
-          <p className="mt-1.5 font-mono text-sm text-fg-muted sm:text-base">
+          <p className="mt-1 font-mono text-xs text-fg-faint sm:text-[15px]">
             {project.subtitle}
           </p>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-fg-muted">
+          <p className="mt-3.5 text-[13.5px] leading-[1.65] text-fg-muted sm:mt-4 sm:text-base sm:leading-[1.7]">
             {project.summary}
           </p>
 
           {project.image && (
-            <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-surface p-2 sm:p-3">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/80 bg-surface-elevated">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  fill
-                  sizes="(max-width: 896px) 100vw, 832px"
-                  priority
-                  className="object-cover object-top"
-                />
-              </div>
+            <div className="relative mt-7 aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/80 bg-surface">
+              <Image
+                src={project.image}
+                alt={`${project.title} screenshot`}
+                fill
+                sizes="(max-width: 896px) 100vw, 832px"
+                priority
+                className="object-cover object-top"
+              />
             </div>
           )}
-        </motion.div>
+        </motion.section>
 
-        {/* Tech Stack Section */}
-        <section className="border-b border-border py-10">
+        {/* Tech Stack */}
+        <section className="border-b border-border py-6 sm:py-8">
           <Reveal>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-fg-faint">
+            <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-fg sm:text-base">
               Tech Stack
             </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-3.5 sm:gap-2">
               {project.stack.map((tech) => (
-                <Tag key={tech} variant="surface" size="sm">
-                  {tech}
-                </Tag>
+                <span
+                  key={tech}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-fg sm:px-2.5 sm:py-1 sm:text-xs"
+                >
+                  <SkillMonoIcon
+                    name={tech}
+                    className="h-3.5 w-3.5 shrink-0 text-fg/75"
+                  />
+                  <span>{tech}</span>
+                </span>
               ))}
             </div>
           </Reveal>
         </section>
 
-        {/* Key Features & Implementation */}
-        <section className="border-b border-border py-10">
+        {/* Key Highlights (flat editorial list, no card boxes) */}
+        <section className="border-b border-border py-6 sm:py-8">
           <Reveal>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-fg-faint">
-              Features & Implementation
+            <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-fg sm:text-base">
+              Key Features
             </h2>
-            <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-fg">
-              What Was Built
-            </h3>
+            <ul className="mt-3.5 space-y-2.5 text-[13px] leading-relaxed sm:mt-4 sm:space-y-3 sm:text-sm">
+              {project.highlights.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fg-faint"
+                  />
+                  <p>
+                    <HighlightLine text={feature} />
+                  </p>
+                </li>
+              ))}
+            </ul>
           </Reveal>
+        </section>
 
-          <StaggerGroup className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {project.highlights.map((feature, idx) => (
-              <StaggerItem
-                key={feature}
-                className="flex items-start gap-3 rounded-2xl border border-border bg-surface-elevated p-4 transition-colors hover:border-border-strong"
-              >
-                <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-fg"
-                  aria-hidden="true"
-                />
-                <div>
-                  <span className="font-mono text-[10px] text-fg-faint tabular-nums">
-                    FEATURE 0{idx + 1}
-                  </span>
-                  <p className="mt-1 text-sm leading-relaxed text-fg-muted">
-                    {feature}
+        {/* System Architecture (hairline rows, no card boxes) */}
+        <section className="border-b border-border py-6 sm:py-8">
+          <Reveal>
+            <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-fg sm:text-base">
+              Architecture
+            </h2>
+            <div className="mt-2.5 divide-y divide-border/70 sm:mt-3">
+              {project.architecture.map((node) => (
+                <div
+                  key={node.step}
+                  className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[200px_1fr] sm:gap-6 sm:py-3.5"
+                >
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-[11px] text-fg-faint tabular-nums sm:text-xs">
+                      {node.step}
+                    </span>
+                    <h3 className="text-[13px] font-medium text-fg sm:text-sm">
+                      {node.title}
+                    </h3>
+                  </div>
+                  <p className="text-[13px] leading-relaxed text-fg-muted sm:text-sm">
+                    {node.detail}
                   </p>
                 </div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </section>
-
-        {/* System Architecture Pipeline */}
-        <section className="border-b border-border py-10">
-          <Reveal>
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fg-faint">
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>System Architecture</span>
+              ))}
             </div>
-            <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-fg">
-              Request & Data Lifecycle
-            </h3>
           </Reveal>
-
-          <StaggerGroup className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {project.architecture.map((node) => (
-              <StaggerItem
-                key={node.step}
-                className="rounded-2xl border border-border bg-surface-elevated p-5 transition-colors hover:border-border-strong"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-semibold text-fg tabular-nums">
-                    STEP {node.step}
-                  </span>
-                  <h4 className="text-sm font-semibold text-fg">
-                    {node.title}
-                  </h4>
-                </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">
-                  {node.detail}
-                </p>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
         </section>
 
-        {/* Security & Reliability Controls */}
-        <section className="border-b border-border py-10">
+        {/* Security & Reliability */}
+        <section className="border-b border-border py-6 sm:py-8">
           <Reveal>
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fg-faint">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Security & Data Integrity</span>
-            </div>
-            <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+            <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-fg sm:text-base">
+              Security &amp; Data Integrity
+            </h2>
+            <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 text-[13px] text-fg-muted sm:mt-3.5 sm:grid-cols-2 sm:text-sm">
               {project.securityAndData.map((control) => (
-                <li
-                  key={control}
-                  className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs font-medium text-fg"
-                >
-                  {control}
+                <li key={control} className="flex items-baseline gap-2">
+                  <span aria-hidden="true" className="font-mono text-xs text-fg-faint">
+                    —
+                  </span>
+                  <span>{control}</span>
                 </li>
               ))}
             </ul>
@@ -236,43 +226,37 @@ export function ProjectDetailView({
         {/* Previous / Next Project Navigation */}
         <nav
           aria-label="Project navigation"
-          className="grid grid-cols-1 gap-3 pt-10 sm:grid-cols-2"
+          className="flex flex-wrap items-center justify-between gap-6 pt-8"
         >
           <Link
             href={`/projects/${prevProject.slug}`}
-            className="group flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-5 transition-all hover:border-border-strong hover:bg-surface"
+            className="group inline-flex flex-col items-start transition-colors"
           >
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-faint">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-faint group-hover:text-fg-muted">
               <ArrowLeft
                 className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span>Previous Project</span>
+              <span>Previous</span>
             </span>
-            <span className="mt-2 text-base font-semibold tracking-tight text-fg">
+            <span className="mt-1 text-sm font-semibold text-fg group-hover:text-fg-muted">
               {prevProject.title}
-            </span>
-            <span className="mt-0.5 text-xs text-fg-muted">
-              {prevProject.subtitle}
             </span>
           </Link>
 
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="group flex flex-col items-end justify-between rounded-2xl border border-border bg-surface-elevated p-5 text-right transition-all hover:border-border-strong hover:bg-surface"
+            className="group inline-flex flex-col items-end text-right transition-colors"
           >
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-faint">
-              <span>Next Project</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-faint group-hover:text-fg-muted">
+              <span>Next</span>
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </span>
-            <span className="mt-2 text-base font-semibold tracking-tight text-fg">
+            <span className="mt-1 text-sm font-semibold text-fg group-hover:text-fg-muted">
               {nextProject.title}
-            </span>
-            <span className="mt-0.5 text-xs text-fg-muted">
-              {nextProject.subtitle}
             </span>
           </Link>
         </nav>
