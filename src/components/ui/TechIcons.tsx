@@ -1,12 +1,20 @@
 import type { ReactNode } from "react";
+import { Database, Radio, Server, ShieldCheck } from "lucide-react";
 import Aws from "@thesvg/react/aws";
+import Axios from "@thesvg/react/axios";
+import Bun from "@thesvg/react/bun";
+import Clerk from "@thesvg/react/clerk";
 import Cplusplus from "@thesvg/react/cplusplus";
 import Docker from "@thesvg/react/docker";
 import Express from "@thesvg/react/express";
 import Gemini from "@thesvg/react/gemini";
 import Git from "@thesvg/react/git";
+import Github from "@thesvg/react/github";
+import GithubActions from "@thesvg/react/github-actions";
 import Javascript from "@thesvg/react/javascript";
 import Jwt from "@thesvg/react/jwt";
+import Langchain from "@thesvg/react/langchain";
+import Linux from "@thesvg/react/linux";
 import Mongodb from "@thesvg/react/mongodb";
 import Mysql from "@thesvg/react/mysql";
 import Nextdotjs from "@thesvg/react/nextdotjs";
@@ -14,11 +22,15 @@ import Nodedotjs from "@thesvg/react/nodedotjs";
 import Postgresql from "@thesvg/react/postgresql";
 import Prisma from "@thesvg/react/prisma";
 import Puppeteer from "@thesvg/react/puppeteer";
+import Qdrant from "@thesvg/react/qdrant";
 import ReactIcon from "@thesvg/react/react";
 import Redis from "@thesvg/react/redis";
+import Redux from "@thesvg/react/redux";
 import Socketdotio from "@thesvg/react/socketdotio";
 import TailwindCss from "@thesvg/react/tailwind-css";
+import Tanstack from "@thesvg/react/tanstack";
 import Typescript from "@thesvg/react/typescript";
+import Valkey from "@thesvg/react/valkey";
 import Vite from "@thesvg/react/vite";
 import Zod from "@thesvg/react/zod";
 
@@ -74,35 +86,104 @@ const TECH_ICON_RENDERERS: Record<string, (cls: string) => ReactNode> = {
   ),
   vite: (cls) => <Vite className={cls} aria-hidden="true" />,
   puppeteer: (cls) => <Puppeteer className={cls} aria-hidden="true" />,
+  qdrant: (cls) => <Qdrant className={cls} aria-hidden="true" />,
+  valkey: (cls) => <Valkey className={cls} aria-hidden="true" />,
+  bun: (cls) => <Bun className={cls} aria-hidden="true" />,
   git: (cls) => <Git className={cls} aria-hidden="true" />,
   cpp: (cls) => <Cplusplus className={cls} aria-hidden="true" />,
 };
 
 function normalizeTechKey(name: string): string {
   const lower = name.toLowerCase();
+  if (lower.includes("clerk")) return "clerk";
   if (lower.includes("next")) return "nextjs";
   if (lower.includes("react")) return "react";
   if (lower.includes("typescript")) return "typescript";
   if (lower.includes("javascript")) return "javascript";
   if (lower.includes("tailwind")) return "tailwind";
+  if (lower.includes("bun")) return "bun";
   if (lower.includes("node") && !lower.includes("mailer")) return "nodejs";
   if (lower.includes("express")) return "express";
   if (lower.includes("mongo")) return "mongodb";
   if (lower.includes("postgres")) return "postgresql";
   if (lower.includes("prisma")) return "prisma";
   if (lower.includes("mysql")) return "mysql";
+  if (lower.includes("qdrant")) return "qdrant";
+  if (lower.includes("valkey")) return "valkey";
   if (lower.includes("docker")) return "docker";
   if (lower.includes("aws")) return "aws";
   if (lower.includes("redis")) return "redis";
   if (lower.includes("socket")) return "socketio";
+  if (lower.includes("langchain")) return "langchain";
   if (lower.includes("gemini")) return "gemini";
   if (lower.includes("zod")) return "zod";
   if (lower.includes("vite")) return "vite";
+  if (lower.includes("tanstack")) return "tanstack";
+  if (lower.includes("redux")) return "redux";
+  if (lower.includes("axios")) return "axios";
   if (lower.includes("jwt")) return "jwt";
   if (lower.includes("puppeteer")) return "puppeteer";
+  if (lower.includes("github actions")) return "githubactions";
+  if (lower.includes("github")) return "github";
   if (lower === "git") return "git";
+  if (lower.includes("linux")) return "linux";
   if (lower.includes("c++")) return "cpp";
+  if (lower === "sql") return "sql";
+  if (lower.includes("rest")) return "rest";
+  if (lower.includes("auth")) return "auth";
+  if (lower.includes("pub/sub")) return "pubsub";
   return lower;
+}
+
+const MONO_SKILL_RENDERERS: Record<string, (cls: string) => ReactNode> = {
+  javascript: (cls) => <Javascript variant="mono" className={cls} aria-hidden="true" />,
+  typescript: (cls) => <Typescript variant="mono" className={cls} aria-hidden="true" />,
+  cpp: (cls) => <Cplusplus variant="mono" className={cls} aria-hidden="true" />,
+  sql: (cls) => <Database className={cls} aria-hidden="true" />,
+  react: (cls) => <ReactIcon variant="mono" className={cls} aria-hidden="true" />,
+  nextjs: (cls) => <Nextdotjs variant="mono" className={cls} aria-hidden="true" />,
+  tailwind: (cls) => <TailwindCss variant="mono" className={cls} aria-hidden="true" />,
+  nodejs: (cls) => <Nodedotjs variant="mono" className={cls} aria-hidden="true" />,
+  express: (cls) => <Express variant="mono" className={cls} aria-hidden="true" />,
+  rest: (cls) => <Server className={cls} aria-hidden="true" />,
+  socketio: (cls) => <Socketdotio variant="mono" className={cls} aria-hidden="true" />,
+  auth: (cls) => <ShieldCheck className={cls} aria-hidden="true" />,
+  postgresql: (cls) => <Postgresql variant="mono" className={cls} aria-hidden="true" />,
+  prisma: (cls) => <Prisma variant="mono" className={cls} aria-hidden="true" />,
+  mysql: (cls) => <Mysql variant="mono" className={cls} aria-hidden="true" />,
+  mongodb: (cls) => <Mongodb variant="mono" className={cls} aria-hidden="true" />,
+  redis: (cls) => <Redis variant="mono" className={cls} aria-hidden="true" />,
+  pubsub: (cls) => <Radio className={cls} aria-hidden="true" />,
+  docker: (cls) => <Docker variant="mono" className={cls} aria-hidden="true" />,
+  aws: (cls) => <Aws variant="mono" className={cls} aria-hidden="true" />,
+  linux: (cls) => <Linux variant="mono" className={cls} aria-hidden="true" />,
+  vite: (cls) => <Vite variant="mono" className={cls} aria-hidden="true" />,
+  bun: (cls) => <Bun variant="mono" className={cls} aria-hidden="true" />,
+  clerk: (cls) => <Clerk variant="mono" className={cls} aria-hidden="true" />,
+  langchain: (cls) => <Langchain variant="mono" className={cls} aria-hidden="true" />,
+  qdrant: (cls) => <Database className={cls} aria-hidden="true" />,
+  valkey: (cls) => <Redis variant="mono" className={cls} aria-hidden="true" />,
+  tanstack: (cls) => <Tanstack variant="mono" className={cls} aria-hidden="true" />,
+  redux: (cls) => <Redux variant="mono" className={cls} aria-hidden="true" />,
+  axios: (cls) => <Axios variant="mono" className={cls} aria-hidden="true" />,
+  zod: (cls) => <Zod variant="mono" className={cls} aria-hidden="true" />,
+  puppeteer: (cls) => <Puppeteer variant="mono" className={cls} aria-hidden="true" />,
+  git: (cls) => <Git variant="mono" className={cls} aria-hidden="true" />,
+  github: (cls) => <Github variant="mono" className={cls} aria-hidden="true" />,
+  githubactions: (cls) => (
+    <GithubActions variant="mono" className={cls} aria-hidden="true" />
+  ),
+};
+
+/**
+ * Monochrome icon glyph for compact skill pills in the Skills section.
+ */
+export function SkillMonoIcon({
+  name,
+  className = "h-4 w-4 shrink-0",
+}: TechIconProps) {
+  const renderMono = MONO_SKILL_RENDERERS[normalizeTechKey(name)];
+  return renderMono ? <>{renderMono(className)}</> : null;
 }
 
 /**
