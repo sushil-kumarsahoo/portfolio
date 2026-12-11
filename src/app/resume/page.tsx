@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <div className="min-h-screen bg-bg py-8 sm:py-12">
-      <div className="no-print mx-auto mb-6 flex max-w-3xl items-center justify-between px-5 sm:px-8">
+      <div className="no-print mx-auto mb-6 flex max-w-3xl items-center justify-between px-4 sm:px-8">
         <Link
           href="/"
           scroll={false}
@@ -30,9 +30,9 @@ export default function ResumePage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-3xl rounded-2xl border border-border bg-surface-elevated p-6 shadow-xs sm:p-10 print:border-0 print:bg-white print:p-0 print:shadow-none">
-        <header className="border-b border-border pb-6 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+      <main className="mx-4 rounded-2xl border border-border bg-surface-elevated p-5 shadow-xs sm:mx-auto sm:max-w-3xl sm:p-10 print:mx-0 print:max-w-none print:border-0 print:bg-white print:p-0 print:shadow-none">
+        <header className="border-b border-border pb-5 text-center sm:pb-6">
+          <h1 className="text-xl font-semibold tracking-tight text-fg sm:text-3xl">
             {PROFILE.name}
           </h1>
           <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-fg-muted">
