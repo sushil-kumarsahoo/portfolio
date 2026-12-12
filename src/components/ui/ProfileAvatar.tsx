@@ -20,8 +20,8 @@ const SIZE_STYLES: Record<AvatarSize, { frame: string; sizes: string }> = {
     sizes: "28px",
   },
   lg: {
-    frame: "h-24 w-24 rounded-2xl sm:h-28 sm:w-28",
-    sizes: "(max-width: 640px) 96px, 112px",
+    frame: "h-20 w-20 rounded-2xl sm:h-28 sm:w-28",
+    sizes: "(max-width: 640px) 80px, 112px",
   },
 };
 
@@ -48,7 +48,7 @@ export function ProfileAvatar({
         fill
         sizes={sizes}
         priority={priority}
-        className="profile-avatar-image scale-[1.15] object-cover object-[50%_13%]"
+        className="profile-avatar-image object-cover object-center"
       />
     </div>
   );
