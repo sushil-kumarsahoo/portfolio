@@ -122,14 +122,21 @@ export async function GET(request: Request) {
     const activeDays = days.filter((d) => d.count > 0 || d.level > 0).length;
     const currentStreak = computeCurrentStreak(days);
 
-    return NextResponse.json({
-      available: days.length > 0,
-      username: requestedUsername,
-      totalContributions,
-      activeDays,
-      currentStreak,
-      days,
-    });
+    return NextResponse.json(
+      {
+        available: days.length > 0,
+        username: requestedUsername,
+        totalContributions,
+        activeDays,
+        currentStreak,
+        days,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      }
+    );
   } catch {
     return NextResponse.json({
       available: false,
