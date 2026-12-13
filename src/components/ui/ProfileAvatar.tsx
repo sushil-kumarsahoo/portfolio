@@ -20,8 +20,8 @@ const SIZE_STYLES: Record<AvatarSize, { frame: string; sizes: string }> = {
     sizes: "28px",
   },
   lg: {
-    frame: "h-20 w-20 rounded-2xl sm:h-28 sm:w-28",
-    sizes: "(max-width: 640px) 80px, 112px",
+    frame: "h-20 w-20 rounded-2xl sm:h-24 sm:w-24",
+    sizes: "(max-width: 640px) 80px, 96px",
   },
 };
 
