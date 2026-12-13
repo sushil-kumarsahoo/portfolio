@@ -1,11 +1,15 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { SKILL_GROUPS } from "@/data/portfolio";
-import { EASE_EDITORIAL } from "@/components/ui/MotionPrimitives";
 import { SkillMonoIcon } from "@/components/ui/TechIcons";
 
-const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.items);
+const ALL_SKILLS = (() => {
+  const items = SKILL_GROUPS.flatMap((group) => group.items);
+  const linuxIdx = items.indexOf("Linux");
+  const actionsIdx = items.indexOf("GitHub Actions");
+  if (linuxIdx !== -1 && actionsIdx !== -1) {
+    [items[linuxIdx], items[actionsIdx]] = [items[actionsIdx], items[linuxIdx]];
+  }
+  return items;
+})();
 
 export function SkillsSection() {
   return (
@@ -16,13 +20,7 @@ export function SkillsSection() {
         </h2>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
-        className="flex flex-wrap gap-1.5 sm:gap-2"
-      >
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {ALL_SKILLS.map((skill) => (
           <span
             key={skill}
@@ -35,8 +33,7 @@ export function SkillsSection() {
             <span>{skill}</span>
           </span>
         ))}
-        <span aria-hidden="true" className="basis-0 grow-[999]" />
-      </motion.div>
+      </div>
     </section>
   );
 }
