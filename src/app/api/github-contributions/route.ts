@@ -72,7 +72,7 @@ export async function GET(request: Request) {
     const response = await fetch(
       `https://github.com/users/${requestedUsername}/contributions`,
       {
-        next: { revalidate: 3600 },
+        next: { revalidate: 60 },
         headers: {
           "User-Agent": "portfolio-github-heatpad",
         },
@@ -133,7 +133,8 @@ export async function GET(request: Request) {
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Cache-Control":
+            "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
         },
       }
     );

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import type { ContributionDay } from "@/app/api/github-contributions/route";
 import { PROFILE } from "@/data/portfolio";
-import { ScrollCard } from "@/components/ui/MotionPrimitives";
 import { HeatmapGrid, formatReadableDate } from "./HeatmapGrid";
 
 interface ContributionState {
@@ -29,7 +28,8 @@ export function GitHubHeatmapSection() {
         const res = await fetch(
           `/api/github-contributions?username=${encodeURIComponent(
             PROFILE.githubUsername
-          )}`
+          )}`,
+          { cache: "no-store" }
         );
         if (!res.ok) throw new Error("Failed");
         const data = await res.json();
@@ -76,30 +76,28 @@ export function GitHubHeatmapSection() {
         )}
       </div>
 
-      <ScrollCard>
-        <HeatmapGrid
-          days={state.days}
-          loading={state.loading}
-          totalContributions={state.totalContributions}
-          live={state.available}
-        />
+      <HeatmapGrid
+        days={state.days}
+        loading={state.loading}
+        totalContributions={state.totalContributions}
+        live={state.available}
+      />
 
-        {!state.loading && !state.available && (
-          <p className="mt-3 font-mono text-[11px] text-fg-faint">
-            Live contribution data could not be loaded right now — view full
-            activity directly on{" "}
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-border underline-offset-4 hover:text-fg"
-            >
-              {PROFILE.githubDisplay}
-            </a>
-            .
-          </p>
-        )}
-      </ScrollCard>
+      {!state.loading && !state.available && (
+        <p className="mt-3 font-mono text-[11px] text-fg-faint">
+          Live contribution data could not be loaded right now — view full
+          activity directly on{" "}
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-border underline-offset-4 hover:text-fg"
+          >
+            {PROFILE.githubDisplay}
+          </a>
+          .
+        </p>
+      )}
     </section>
   );
 }
