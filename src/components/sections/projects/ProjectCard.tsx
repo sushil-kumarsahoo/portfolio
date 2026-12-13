@@ -1,11 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Globe } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
-import { ScrollCard } from "@/components/ui/MotionPrimitives";
 import { TechIcon } from "@/components/ui/TechIcons";
 
 interface ProjectCardProps {
@@ -17,14 +14,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   const stackIcons = project.previewIcons ?? project.stack.slice(0, 6);
 
   return (
-    <ScrollCard className="flex h-full flex-col">
-      <article className="flex h-full flex-col">
+    <article className="flex h-full flex-col">
         {/* Top visual showcase container */}
         <Link
           href={`/projects/${project.slug}`}
-          className="group relative block overflow-hidden rounded-2xl border border-border bg-surface px-3 pt-3 pb-0 transition-[box-shadow,border-color] duration-300 hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.09)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:hover:shadow-[0_16px_38px_-16px_rgba(0,0,0,0.6)] sm:px-4 sm:pt-4 sm:pb-0"
+          className="group relative block overflow-hidden rounded-2xl border border-border bg-surface px-3 pt-2.5 pb-0 transition-[box-shadow,border-color] duration-300 hover:border-border-strong hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.09)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:hover:shadow-[0_16px_38px_-16px_rgba(0,0,0,0.6)] sm:px-3.5 sm:pt-3 sm:pb-0"
         >
-          <div className="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
+          <div className="mb-2 flex items-center justify-between gap-2 sm:mb-2">
             <span className="font-mono text-[10.5px] font-medium text-fg-faint tabular-nums sm:text-[11px]">
               0{index + 1}
             </span>
@@ -33,7 +29,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </span>
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl border-x border-t border-border/80 bg-surface-elevated shadow-xs">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border-x border-t border-border/80 bg-surface-elevated shadow-xs">
             {project.image ? (
               <Image
                 src={project.image}
@@ -68,7 +64,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </Link>
 
         {/* Below-card details */}
-        <div className="mt-3 flex flex-1 flex-col px-0.5 sm:mt-4">
+        <div className="mt-2.5 flex flex-1 flex-col px-0.5 sm:mt-3">
           <div className="flex items-start justify-between gap-3">
             <Link
               href={`/projects/${project.slug}`}
@@ -117,13 +113,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             {project.summary}
           </p>
 
-          <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-3 sm:gap-3 sm:pt-4">
+          <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-2.5 sm:gap-3 sm:pt-3">
             {stackIcons.map((tech) => (
               <TechIcon key={tech} name={tech} />
             ))}
           </div>
         </div>
       </article>
-    </ScrollCard>
   );
 }
