@@ -93,7 +93,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             type="button"
             onClick={onOpenCommand}
             aria-label="Open command palette"
-            className="btn-tactile group inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2.5"
+            className="btn-tactile group hidden h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:inline-flex"
           >
             <Command
               className="h-3.5 w-3.5 text-fg-muted transition-colors group-hover:text-fg"
