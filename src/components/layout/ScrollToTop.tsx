@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, m, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { EASE_EDITORIAL } from "@/components/ui/MotionPrimitives";
 
@@ -20,7 +20,7 @@ export function ScrollToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
+        <m.button
           key="scroll-to-top"
           type="button"
           onClick={scrollToTop}
@@ -35,7 +35,7 @@ export function ScrollToTop() {
         >
           <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Top</span>
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );
