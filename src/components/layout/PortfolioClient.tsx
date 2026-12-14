@@ -1,23 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ScrollProgressBar } from "@/components/ui/MotionPrimitives";
-import { ContactFooter } from "@/components/sections/contact/ContactFooter";
-import { GitHubHeatmapSection } from "@/components/sections/github/GitHubHeatmapSection";
-import { Hero } from "@/components/sections/hero/Hero";
-import { ProjectsSection } from "@/components/sections/projects/ProjectsSection";
-import { SkillsSection } from "@/components/sections/skills/SkillsSection";
-import { CommandPalette } from "./CommandPalette";
+import { useEffect, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { Navbar } from "./Navbar";
 import { ScrollToTop } from "./ScrollToTop";
 
-export function PortfolioClient() {
+const CommandPalette = dynamic(
+  () => import("./CommandPalette").then((mod) => mod.CommandPalette),
+  { ssr: false }
+);
+
+export function PortfolioClient({ children }: { children: ReactNode }) {
   const [commandOpen, setCommandOpen] = useState(false);
+  const [hasOpenedCommand, setHasOpenedCommand] = useState(false);
+
+  const openCommandPalette = () => {
+    setHasOpenedCommand(true);
+    setCommandOpen(true);
+  };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        setHasOpenedCommand(true);
         setCommandOpen((prev) => !prev);
       }
     };
@@ -27,23 +33,18 @@ export function PortfolioClient() {
 
   return (
     <div className="relative min-h-screen">
-      <ScrollProgressBar />
-      <Navbar onOpenCommand={() => setCommandOpen(true)} />
+      <Navbar onOpenCommand={openCommandPalette} />
 
-      <main className="mx-auto max-w-4xl px-4 sm:px-8">
-        <Hero />
-        <ProjectsSection />
-        <SkillsSection />
-        <GitHubHeatmapSection />
-        <ContactFooter />
-      </main>
+      <main className="mx-auto max-w-4xl px-4 sm:px-8">{children}</main>
 
       <ScrollToTop />
 
-      <CommandPalette
-        open={commandOpen}
-        onClose={() => setCommandOpen(false)}
-      />
+      {hasOpenedCommand && (
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+        />
+      )}
     </div>
   );
 }
