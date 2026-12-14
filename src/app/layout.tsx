@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Kalam } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
 import { ScrollManager } from "@/components/layout/ScrollManager";
 import { MotionProvider } from "@/components/ui/MotionPrimitives";
-import { SpiderFollower } from "@/components/ui/SpiderFollower";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,6 +13,19 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const interDisplay = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: "500",
+});
+
+const kalamSignature = Kalam({
+  variable: "--font-kalam",
+  subsets: ["latin"],
+  weight: "300",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -91,7 +103,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${interDisplay.variable} ${kalamSignature.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -101,7 +113,6 @@ export default function RootLayout({
         <MotionProvider>
           <ScrollManager />
           {children}
-          <SpiderFollower />
         </MotionProvider>
       </body>
     </html>

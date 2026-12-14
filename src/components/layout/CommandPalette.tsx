@@ -2,22 +2,22 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
   Check,
   Copy,
   FileText,
   FolderGit2,
+  Mail,
   Moon,
   Search,
   Sparkles,
 } from "lucide-react";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { PROFILE, PROJECTS, getGmailComposeUrl } from "@/data/portfolio";
 import { stripHomeUrlHash } from "@/components/layout/ScrollManager";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
 import { EASE_EDITORIAL } from "@/components/ui/MotionPrimitives";
-import { toggleSpiderFollower } from "@/components/ui/SpiderFollower";
 import { toggleSiteTheme } from "@/components/ui/ThemeToggle";
 
 interface CommandPaletteProps {
@@ -62,7 +62,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       {
         id: "nav-work",
         group: "Navigate",
-        label: "Jump to Selected Work",
+        label: "Jump to Projects",
         hint: "#work",
         icon: <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />,
         action: () => jumpTo("work"),
@@ -82,14 +82,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         hint: "#activity",
         icon: <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />,
         action: () => jumpTo("activity"),
-      },
-      {
-        id: "nav-education",
-        group: "Navigate",
-        label: "Jump to Education",
-        hint: "#education",
-        icon: <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />,
-        action: () => jumpTo("education"),
       },
       {
         id: "nav-resume",
@@ -150,14 +142,18 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         },
       },
       {
-        id: "action-spider",
-        group: "Quick Actions",
-        label: "Toggle Spider-Man cursor companion",
-        hint: "Companion",
-        icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
+        id: "ext-gmail",
+        group: "Links",
+        label: "Send Email via Gmail",
+        hint: PROFILE.email,
+        icon: <Mail className="h-3.5 w-3.5" aria-hidden="true" />,
         action: () => {
-          toggleSpiderFollower();
           onClose();
+          window.open(
+            getGmailComposeUrl(PROFILE.email),
+            "_blank",
+            "noopener,noreferrer"
+          );
         },
       },
       {
@@ -180,6 +176,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         action: () => {
           onClose();
           window.open(PROFILE.linkedin, "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "ext-x",
+        group: "Links",
+        label: "Open X profile",
+        hint: PROFILE.xDisplay,
+        icon: <XIcon className="h-3.5 w-3.5" />,
+        action: () => {
+          onClose();
+          window.open(PROFILE.x, "_blank", "noopener,noreferrer");
         },
       },
     ];
@@ -240,7 +247,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="cmd-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -252,7 +259,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[14vh] backdrop-blur-xs"
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             key="cmd-dialog"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -313,8 +320,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 })
               )}
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

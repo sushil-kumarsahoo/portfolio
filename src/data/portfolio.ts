@@ -5,12 +5,6 @@
  * projects, skills, or education across the entire portfolio.
  */
 
-export interface NavLinkItem {
-  id: string;
-  href: string;
-  label: string;
-}
-
 export interface ArchitectureNode {
   step: string;
   title: string;
@@ -57,8 +51,8 @@ export const PROFILE = {
   name: "Sushil Kumar Sahoo",
   initials: "SKS",
   avatarUrl: "/images/avatar.jpg",
-  role: "Full-Stack Developer & MCA Student",
-  availability: "Open to Software Engineering & Full-Stack roles",
+  age: 21,
+  role: "Full-Stack Developer",
   location: "Bhadrak, Odisha",
   timezoneLabel: "IST",
   email: "sushilkmrsho@gmail.com",
@@ -67,35 +61,20 @@ export const PROFILE = {
   github: "https://github.com/sushil-kumarsahoo",
   githubUsername: "sushil-kumarsahoo",
   githubDisplay: "github.com/sushil-kumarsahoo",
+  x: "https://x.com/sushilbuilds",
+  xDisplay: "x.com/sushilbuilds",
   headline:
-    "Building full-stack web applications, structured AI workflows, and resilient backend systems.",
+    "Building full-stack web applications, scalable backend services, and AI-powered workflows.",
   summary:
-    "Full-stack developer and MCA student with hands-on experience building web applications using JavaScript, TypeScript, React, Node.js, Express.js, PostgreSQL, and MongoDB. Built an automated deployment platform and an AI role-alignment platform, with experience developing REST APIs, implementing JWT authentication, integrating third-party APIs, working with databases, and building responsive user interfaces.",
+    "I am a full-stack developer with experience in Backend Engineering and Full-Stack Development, while exploring Applied AI. Skilled in building scalable backend services, end-to-end web applications, and AI-powered workflows using modern frameworks and infrastructure tools. Passionate about system design, concurrency, and building reliable, production-oriented software.",
   secondarySummary:
-    "Familiar with Docker, Redis, Pub/Sub, and AWS (EC2, ECS, ECR), paired with a strong foundation in C++, Data Structures and Algorithms, and practical problem-solving.",
+    "Familiar with Docker, Redis, Pub/Sub, and AWS, paired with a strong foundation in C++, Data Structures and Algorithms, and practical problem-solving.",
 };
 
 /** Returns a Gmail web compose URL pre-filled with the recipient address. */
 export function getGmailComposeUrl(email: string): string {
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 }
-
-/** 4-frame pixel-art Spider-Man companion sprite paths (edit here to swap frames) */
-export const SPIDER_SPRITES = {
-  idle: "/images/spidey-idle.png",
-  shoot: "/images/spidey-shoot.png",
-  swing: "/images/spidey-swing.png",
-  leap: "/images/spidey-leap.png",
-} as const;
-
-/** Top navigation links on the home page */
-export const NAV_LINKS: NavLinkItem[] = [
-  { id: "work", href: "#work", label: "Work" },
-  { id: "skills", href: "#skills", label: "Skills" },
-  { id: "activity", href: "#activity", label: "Activity" },
-  { id: "education", href: "#education", label: "Education" },
-  { id: "contact", href: "#contact", label: "Contact" },
-];
 
 /** Featured projects (each slug automatically creates `/projects/[slug]`) */
 export const PROJECTS: ProjectItem[] = [
@@ -106,44 +85,40 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
     category: "Full-Stack · Cloud & DevOps",
     badge: "CLOUD · PLATFORM",
-    image: "/images/shiphost-preview.png",
+    image: "/images/shiphost-preview.jpg",
     previewIcons: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "Socket.IO"],
     stack: [
       "Next.js",
       "TypeScript",
+      "Tailwind CSS",
       "Express",
       "Prisma",
       "PostgreSQL",
       "Redis",
       "Socket.IO",
       "Docker",
-      "AWS (ECS Fargate, ECR, S3)",
-      "Tailwind CSS",
-      "Zustand",
-      "Zod",
-      "OAuth 2.0",
-      "http-proxy",
+      "AWS",
     ],
     summary:
-      "Automated deployment platform running on-demand ECS Fargate builds, live Redis and Socket.IO logs, and S3 subdomain routing.",
+      "Automated deployment platform running on-demand AWS containerized builds, live Redis and Socket.IO logs, and subdomain routing.",
     highlights: [
-      "Containerized Build Pipeline (Docker, ECR, ECS, S3): Engineered a Docker (Node.js 24) build image hosted in AWS ECR and provisioned on demand via ECS Fargate to clone project Git repositories, isolate server secrets from the build process, compile applications, and deploy static build artifacts to an AWS S3 bucket.",
-      "Backend API & Authentication (Express, PostgreSQL, Prisma, OAuth 2.0): Architected an Express REST API with OAuth 2.0 login (JWT cookies), Zod schema validation, and duplicate-deployment protection, persisting users, projects, and deployment records in PostgreSQL via Prisma ORM and triggering ECS build tasks.",
-      "Real-Time Logs & Status Sync (Redis, Socket.IO, PostgreSQL): Integrated Redis Pub/Sub and Socket.IO to stream live build logs to the browser while persisting every log line and updating deployment status in PostgreSQL.",
-      "Subdomain Proxy & Frontend Dashboard (http-proxy, Next.js, Tailwind CSS, Zustand): Developed a Next.js (TypeScript), Tailwind CSS, and Zustand dashboard for managing projects and inspecting live or archived terminal logs, paired with an Express + http-proxy reverse proxy mapping each project's subdomain directly to its AWS S3 files.",
+      "Containerized Build Pipeline: Engineered a Docker build image hosted on AWS and provisioned on demand to clone Git repositories, isolate server secrets from the build process, compile applications, and deploy static build artifacts.",
+      "Backend API & Authentication: Architected an Express REST API with OAuth 2.0 login via JWT cookies, schema validation, and duplicate-deployment protection, persisting users, projects, and deployments in PostgreSQL via Prisma ORM.",
+      "Real-Time Logs & Status Sync: Integrated Redis Pub/Sub and Socket.IO to stream live build logs to the browser while persisting every log line and updating deployment status in PostgreSQL.",
+      "Subdomain Proxy & Frontend Dashboard: Developed a Next.js, TypeScript, and Tailwind CSS dashboard for managing projects and inspecting live or archived terminal logs, paired with an Express reverse proxy mapping project subdomains to static build outputs.",
     ],
     architecture: [
       {
         step: "01",
         title: "Containerized Build Pipeline",
         detail:
-          "Docker (Node.js 24) image in AWS ECR is provisioned on demand via ECS Fargate to clone Git repositories, isolate server secrets, compile apps, and upload static builds to an AWS S3 bucket.",
+          "Docker image hosted on AWS is provisioned on demand to clone Git repositories, isolate server secrets, compile apps, and upload static build artifacts.",
       },
       {
         step: "02",
         title: "Backend API & Prisma ORM",
         detail:
-          "Express REST API enforces OAuth 2.0 login (JWT cookies), Zod schema validation, and duplicate-deployment protection while persisting records in PostgreSQL via Prisma ORM and triggering ECS tasks.",
+          "Express REST API enforces OAuth 2.0 login with JWT cookies, schema validation, and duplicate-deployment protection while persisting records in PostgreSQL via Prisma ORM and triggering builds.",
       },
       {
         step: "03",
@@ -155,13 +130,13 @@ export const PROJECTS: ProjectItem[] = [
         step: "04",
         title: "Subdomain Proxy & Dashboard",
         detail:
-          "Next.js (TypeScript), Tailwind CSS, and Zustand dashboard manages projects and terminal logs alongside an Express + http-proxy layer mapping project subdomains directly to AWS S3 files.",
+          "Next.js, TypeScript, and Tailwind CSS dashboard manages projects and terminal logs alongside an Express reverse proxy mapping project subdomains to deployed static builds.",
       },
     ],
     securityAndData: [
       "OAuth 2.0 login with JWT cookies",
-      "Zod request and payload validation",
-      "Server-secret isolation inside ECS Fargate builds",
+      "Request and payload schema validation",
+      "Server-secret isolation inside AWS container builds",
       "Duplicate-deployment protection guard",
       "PostgreSQL persistence via Prisma ORM",
     ],
@@ -170,10 +145,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "gapscore",
     title: "GapScore",
-    subtitle: "Job Role-Alignment & Preparation Blueprint Platform",
+    subtitle: "AI Role-Alignment & Career Readiness Platform",
     year: "2026",
     category: "Full-Stack · GenAI",
     badge: "GENAI · WEB APP",
+    image: "/images/gapscore-preview.jpg",
     previewIcons: ["React", "JavaScript", "MongoDB"],
     stack: [
       "React",
@@ -183,53 +159,203 @@ export const PROJECTS: ProjectItem[] = [
       "MongoDB",
       "Mongoose",
       "Google Gemini AI",
-      "Zod",
       "Puppeteer",
       "Docker",
-      "Vite",
-      "Google OAuth 2.0",
-      "JWT",
     ],
     summary:
-      "AI resume evaluation platform generating schema-validated match scores, skill gaps, 7-day study roadmaps, and ATS-compliant PDF exports.",
+      "AI-powered role alignment and career readiness platform. Upload a resume and target job description for match scoring, skill gaps, a 7-day prep roadmap, and ATS-compliant PDF export.",
     highlights: [
-      "AI Gap Analysis & Structured Output: Engineered an evaluation pipeline using @google/genai (Google Gemini) and Zod to enforce strict JSON schemas over parsed PDF resumes (pdf-parse + Multer) and job descriptions, generating match scores, ranked skill gaps, tailored Q&As, and 7-day study roadmaps stored in MongoDB (Mongoose).",
-      "Backend Authentication & ATS PDF Export: Architected a Node.js and Express 5 RESTful API with HTTP-only JWT cookies, MongoDB token blacklisting for secure logout, Google OAuth 2.0, and headless Puppeteer rendering to export ATS-compliant PDF resumes.",
-      "Responsive Frontend Workspace: Developed a React 19, Vite, and Tailwind CSS v4 interface using React Router, Context API, and Axios, featuring drag-and-drop PDF uploads, an SVG match-score ring, interactive Q&A accordions, and searchable report history.",
-      "Containerized Deployment: Containerized the full-stack application in a multi-stage Dockerfile and orchestrated services with MongoDB via Docker Compose.",
+      "AI Match Score & Severity-Ranked Skill Gaps: Calculates a 0–100% role alignment score displayed in an interactive SVG progress ring via Google Gemini AI and structured JSON schemas, isolating missing competencies ranked high, medium, and low.",
+      "Interactive Q&A Prep & 7-Day Roadmap: Generates role-calibrated technical and behavioral questions in tabbed study cards featuring Model Answer, Why They Ask interviewer intent notes, and one-click copy, alongside a focused day-by-day 7-day prep roadmap.",
+      "ATS-Compliant PDF Resume Export: Tailors and renders a clean, single-page, single-column ATS-compliant PDF resume via headless Puppeteer and Chromium for automated screening compatibility.",
+      "Strategy Studio & Searchable Reports: Built a mobile-friendly React and Tailwind CSS workspace with drag-and-drop PDF uploads, searchable report history, light/dark UI, and a 4-tab landing preview.",
+      "Secure Authentication & Persistence: Architected a Node.js and Express REST API with password hashing, HTTP-only JWT cookies backed by a MongoDB token blacklist on logout, Google OAuth 2.0, and Mongoose persistence.",
+      "Containerized Multi-Stage Deployment: Multi-stage Docker build and Docker Compose package the frontend build, Express server, Chromium binary, and MongoDB into a single-command deployment.",
     ],
     architecture: [
       {
         step: "01",
-        title: "AI Gap Analysis Pipeline",
+        title: "Frontend Workspace",
         detail:
-          "Multer and pdf-parse extract resume text while @google/genai (Google Gemini) and Zod enforce strict JSON schemas for match scores, ranked skill gaps, Q&As, and 7-day study roadmaps.",
+          "React and Tailwind CSS deliver fast SPA bundling, protected routing, light/dark theming, a 4-tab landing preview, and searchable /dashboard and /reports views.",
       },
       {
         step: "02",
-        title: "Express 5 API & Auth",
+        title: "Backend & PDF Parsing",
         detail:
-          "Node.js and Express 5 RESTful API secures sessions with HTTP-only JWT cookies, Google OAuth 2.0, MongoDB logout token blacklisting, and Mongoose persistence.",
+          "Node.js and Express modular REST API handles credentialed requests, in-memory multipart PDF uploads, and server-side resume text extraction.",
       },
       {
         step: "03",
-        title: "ATS PDF Export Engine",
+        title: "AI & Schema Validation",
         detail:
-          "Headless Puppeteer renders role-aligned resume templates into downloadable, ATS-compliant PDF documents.",
+          "Google Gemini AI paired with strict JSON output schemas enforces structured 0–100% alignment scores, severity-ranked gaps, Q&A prep cards, and 7-day roadmaps.",
       },
       {
         step: "04",
-        title: "React 19 Workspace & Docker",
+        title: "ATS PDF Engine",
         detail:
-          "React 19, Vite, and Tailwind CSS v4 interface features drag-and-drop PDF uploads, an SVG match-score ring, Q&A accordions, and multi-stage Docker Compose orchestration.",
+          "Headless Puppeteer paired with Chromium converts tailored single-column HTML templates into reliable, downloadable ATS-compliant PDF resumes.",
+      },
+      {
+        step: "05",
+        title: "Database & Auth",
+        detail:
+          "MongoDB and Mongoose persist users, saved blueprints, and invalidated JWTs on logout alongside password hashing, HTTP-only JWT cookies, and server-side Google token verification.",
+      },
+      {
+        step: "06",
+        title: "Containerized DevOps",
+        detail:
+          "Multi-stage Dockerfile and Docker Compose bundle the static assets, Express server, Chromium binary, and MongoDB into a single-command deployment.",
+      },
+    ],
+    securityAndData: [
+      "HTTP-only JWT cookies with MongoDB logout token blacklist",
+      "Password hashing & Google OAuth 2.0 server verification",
+      "Strict structured JSON schema validation on Gemini outputs",
+      "In-memory multipart PDF uploads & server text extraction",
+      "Single-command multi-stage Docker Compose with MongoDB",
+    ],
+    repoUrl: "https://github.com/sushil-kumarsahoo",
+  },
+  {
+    slug: "shortly",
+    title: "Shortly",
+    subtitle: "Minimal URL Shortener & Link Analytics Platform",
+    year: "2026",
+    category: "Full-Stack · Web App",
+    badge: "FULL-STACK · WEB APP",
+    image: "/images/shortly-preview.png",
+    previewIcons: ["React", "JavaScript", "MongoDB"],
+    stack: [
+      "React",
+      "Tailwind CSS",
+      "TanStack Router",
+      "TanStack Query",
+      "Redux Toolkit",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "Docker",
+    ],
+    summary:
+      "Full-stack URL shortener and link management platform with instant short links, custom branded aliases, downloadable QR codes, and real-time click analytics.",
+    highlights: [
+      "Instant URL Shortening & Custom Aliases: Generates collision-resistant short links anonymously or with custom branded aliases for signed-in users.",
+      "QR Code Studio & One-Click Copy: Creates scannable QR codes with in-app modal previews, high-resolution .png downloads, and instant clipboard copy feedback.",
+      "Analytics & Link Management Dashboard: Tracks live KPIs for Total Links, Total Clicks, and Avg Clicks/Link with real-time search/filtering, sorting by Newest or Top Clicks, and inline delete confirmation.",
+      "Dual Authentication: Supports email/password auth with HTTP-only JWT cookies alongside Google OAuth / One-Tap verified server-side.",
+      "Decoupled React + TanStack Architecture: Combines TanStack Router guards, TanStack Query caching/invalidation, Redux Toolkit auth state, and Tailwind CSS.",
+      "Multi-Container Docker Setup: Orchestrates frontend, backend, and MongoDB services with persistent volume storage and healthchecks via Docker Compose.",
+    ],
+    architecture: [
+      {
+        step: "01",
+        title: "Frontend & State Layer",
+        detail:
+          "React and Tailwind CSS paired with TanStack Router guards, TanStack Query caching, and Redux Toolkit auth state.",
+      },
+      {
+        step: "02",
+        title: "Express REST & Redirects",
+        detail:
+          "Node.js and Express handle anonymous/authenticated shortening, custom slug creation, user link queries, and fast short-link redirects.",
+      },
+      {
+        step: "03",
+        title: "MongoDB & Dual Auth",
+        detail:
+          "MongoDB and Mongoose store users, slugs, and click counters alongside password hashing, HTTP-only JWT cookies, and server-side Google ID token verification.",
+      },
+      {
+        step: "04",
+        title: "Containerized DevOps",
+        detail:
+          "Docker and Docker Compose run frontend, backend, and MongoDB containers with persistent storage and healthchecks.",
       },
     ],
     securityAndData: [
       "HTTP-only JWT cookie authentication",
-      "MongoDB logout token blacklisting",
-      "Google OAuth 2.0 integration",
-      "Strict Zod JSON output validation",
-      "Multi-stage Dockerfile & Docker Compose setup",
+      "Password hashing & server-side Google One-Tap verification",
+      "Collision-resistant short URLs & user-scoped custom aliases",
+      "TanStack Router protected routes & cross-origin CORS credentials",
+      "Multi-container Docker Compose with persistent MongoDB volume & healthchecks",
+    ],
+    repoUrl: "https://github.com/sushil-kumarsahoo",
+  },
+  {
+    slug: "pdf-rag",
+    title: "PDF RAG",
+    subtitle: "Asynchronous Retrieval-Augmented Generation Platform",
+    year: "2026",
+    category: "Full-Stack · RAG & Queues",
+    badge: "RAG · FULL-STACK",
+    image: "/images/pdf-rag-preview.png",
+    previewIcons: ["Next.js", "TypeScript", "Qdrant"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Clerk",
+      "Bun",
+      "Express",
+      "BullMQ",
+      "Valkey",
+      "Google Gemini AI",
+      "LangChain",
+      "Qdrant",
+      "Docker",
+    ],
+    summary:
+      "Full-stack RAG web app for uploading PDFs and asking natural-language questions backed by BullMQ + Valkey async ingestion, Qdrant vector search, and Gemini answers with page citations.",
+    highlights: [
+      "PDF Upload & Drag-and-Drop: Uploads PDFs via click or drag-and-drop with instant upload state and filename display.",
+      "Async Background Ingestion: Decouples uploads from parsing and embedding using a BullMQ + Valkey job queue and a dedicated background worker.",
+      "Semantic Vector Search: Extracts PDF text, splits into overlapping chunks, generates Google embeddings, and indexes/queries top matches in Qdrant.",
+      "Context-Aware AI Chat & Citations: Streams queries to Google Gemini grounded in retrieved PDF context with source page tags and graceful pre-index fallback.",
+      "Authentication & Split-Pane UI: Powered by Clerk inside a monochrome Next.js workspace with flash-free light/dark persistence.",
+      "One-Command 5-Service Docker Compose: Orchestrates client, server, worker, Qdrant, and Valkey containers with persistent volumes for uploaded PDFs and vector storage.",
+    ],
+    architecture: [
+      {
+        step: "01",
+        title: "Frontend & Auth",
+        detail:
+          "Next.js, TypeScript, Tailwind CSS, and Clerk render the split-pane PDF upload and chat workspace.",
+      },
+      {
+        step: "02",
+        title: "Bun + Express API",
+        detail:
+          "Bun and Express handle PDF uploads, enqueue ingestion jobs, and serve grounded chat queries.",
+      },
+      {
+        step: "03",
+        title: "BullMQ + Valkey Worker",
+        detail:
+          "Dedicated concurrent background worker over BullMQ and Valkey decouples PDF text extraction and chunking from HTTP requests.",
+      },
+      {
+        step: "04",
+        title: "Embeddings & Qdrant Search",
+        detail:
+          "LangChain and Google Gemini embed document chunks into Qdrant and retrieve top semantic matches for grounded answers.",
+      },
+      {
+        step: "05",
+        title: "5-Service Docker Compose",
+        detail:
+          "Containerizes client, server, worker, Qdrant, and Valkey with persistent Docker volumes for uploaded files and vector indexes.",
+      },
+    ],
+    securityAndData: [
+      "Clerk authentication & session management",
+      "Decoupled BullMQ + Valkey queue preventing blocking PDF uploads",
+      "Persistent Qdrant vector index & uploaded-file Docker volumes",
+      "Grounded Gemini responses citing exact source pages",
+      "Flash-free localStorage theme initialization across reloads",
     ],
     repoUrl: "https://github.com/sushil-kumarsahoo",
   },
@@ -239,25 +365,19 @@ export const PROJECTS: ProjectItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Languages",
-    items: ["JavaScript", "TypeScript", "C++", "SQL"],
-  },
-  {
-    category: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS" ],
-  },
-  {
-    category: "Backend",
-    items: [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "Websocket",
-      "Authorization",
-    ],
+    items: ["JavaScript", "TypeScript", "C++"],
   },
   {
     category: "Databases",
-    items: ["PostgreSQL", "MySQL" ,"MongoDB"],
+    items: ["PostgreSQL", "MySQL", "MongoDB"],
+  },
+  {
+    category: "Frontend",
+    items: ["React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    category: "Backend",
+    items: ["Node.js", "Express.js", "REST APIs", "Websocket"],
   },
   {
     category: "Caching & Messaging",
@@ -265,7 +385,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Cloud & DevOps",
-    items: ["Docker", "AWS (EC2, ECS, ECR, S3)", "Linux"],
+    items: ["Docker", "AWS", "Linux"],
   },
   {
     category: "Tools",
