@@ -12,6 +12,7 @@ export function GET() {
     `- Email: ${PROFILE.email}`,
     `- GitHub: ${PROFILE.github}`,
     `- LinkedIn: ${PROFILE.linkedin}`,
+    `- X: ${PROFILE.x}`,
     "",
     "## Summary",
     `${PROFILE.summary} ${PROFILE.secondarySummary}`,
