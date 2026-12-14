@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft, ArrowRight, Globe } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
@@ -10,7 +10,6 @@ import { ExternalLinkPill } from "@/components/ui/ExternalLinkPill";
 import {
   EASE_EDITORIAL,
   Reveal,
-  ScrollProgressBar,
 } from "@/components/ui/MotionPrimitives";
 import { SkillMonoIcon } from "@/components/ui/TechIcons";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -46,8 +45,6 @@ export function ProjectDetailView({
 }: ProjectDetailViewProps) {
   return (
     <div className="relative min-h-screen">
-      <ScrollProgressBar />
-
       <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-8">
           <Link
@@ -70,22 +67,26 @@ export function ProjectDetailView({
 
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-8 sm:py-14">
         {/* Project Overview & Screenshot */}
-        <motion.section
+        <m.section
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
           className="border-b border-border pb-8 sm:pb-10"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-fg-faint sm:text-xs">
-              <span className="tabular-nums">0{index + 1}</span>
-              <span aria-hidden="true">/</span>
-              <span>{project.category}</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">{project.year}</span>
-            </div>
+          <div className="flex items-center gap-2 font-mono text-[11px] text-fg-faint sm:text-xs">
+            <span className="tabular-nums">0{index + 1}</span>
+            <span aria-hidden="true">/</span>
+            <span>{project.category}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">{project.year}</span>
+          </div>
 
-            <div className="flex items-center gap-2">
+          <div className="mt-2.5 flex items-center justify-between gap-3 sm:mt-3.5">
+            <h1 className="text-2xl font-semibold tracking-[-0.03em] text-fg sm:text-4xl">
+              {project.title}
+            </h1>
+
+            <div className="flex shrink-0 items-center gap-2">
               {project.liveUrl && (
                 <ExternalLinkPill
                   href={project.liveUrl}
@@ -104,10 +105,6 @@ export function ProjectDetailView({
               )}
             </div>
           </div>
-
-          <h1 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-fg sm:mt-4 sm:text-4xl">
-            {project.title}
-          </h1>
           <p className="mt-1 font-mono text-xs text-fg-faint sm:text-[15px]">
             {project.subtitle}
           </p>
@@ -128,7 +125,7 @@ export function ProjectDetailView({
               />
             </div>
           )}
-        </motion.section>
+        </m.section>
 
         {/* Tech Stack */}
         <section className="border-b border-border py-6 sm:py-8">
