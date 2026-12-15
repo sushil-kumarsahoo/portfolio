@@ -28,8 +28,7 @@ export function GitHubHeatmapSection() {
         const res = await fetch(
           `/api/github-contributions?username=${encodeURIComponent(
             PROFILE.githubUsername
-          )}`,
-          { cache: "no-store" }
+          )}`
         );
         if (!res.ok) throw new Error("Failed");
         const data = await res.json();

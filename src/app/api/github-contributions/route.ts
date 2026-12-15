@@ -134,7 +134,7 @@ export async function GET(request: Request) {
       {
         headers: {
           "Cache-Control":
-            "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+            "public, max-age=60, s-maxage=60, stale-while-revalidate=300",
         },
       }
     );
