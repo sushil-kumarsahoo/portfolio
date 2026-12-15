@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type CSSProperties, useMemo, useState } from "react";
 import type { ContributionDay } from "@/app/api/github-contributions/route";
 
 interface HeatmapGridProps {
@@ -100,7 +100,21 @@ export function HeatmapGrid({
       if (!firstValid) return;
       const month = Number.parseInt(firstValid.date.slice(5, 7), 10) - 1;
       if (month !== lastMonth && month >= 0 && month < 12) {
-        labels.push({ weekIndex, label: MONTHS[month] });
+        if (weekIndex < groupedWeeks.length - 2) {
+          if (
+            labels.length === 1 &&
+            labels[0].weekIndex === 0 &&
+            weekIndex < 3
+          ) {
+            labels.pop();
+          }
+          if (
+            labels.length === 0 ||
+            weekIndex - labels[labels.length - 1].weekIndex >= 3
+          ) {
+            labels.push({ weekIndex, label: MONTHS[month] });
+          }
+        }
         lastMonth = month;
       }
     });
@@ -110,16 +124,19 @@ export function HeatmapGrid({
 
   return (
     <div className="space-y-3">
-      <div className="no-scrollbar overflow-x-auto pb-1">
-        <div className="inline-block min-w-full">
+      <div className="no-scrollbar overflow-x-auto py-0.5 sm:overflow-visible">
+        <div
+          className="inline-block min-w-full sm:block sm:w-full"
+          style={{ "--weeks": weeks.length } as CSSProperties}
+        >
           {/* Month markers */}
-          <div className="mb-1.5 grid auto-cols-[10px] grid-flow-col gap-[2px] sm:auto-cols-[12px] sm:gap-[3px]">
+          <div className="mb-1.5 grid auto-cols-[10px] grid-flow-col gap-[2px] sm:grid-cols-[repeat(var(--weeks),minmax(0,1fr))] sm:gap-[3px]">
             {weeks.map((_, weekIdx) => {
               const found = monthLabels.find((m) => m.weekIndex === weekIdx);
               return (
                 <span
                   key={weekIdx}
-                  className="font-mono text-[9px] leading-none text-fg-faint sm:text-[10px]"
+                  className="block h-3 w-0 overflow-visible font-mono text-[9px] leading-none whitespace-nowrap text-fg-faint sm:h-3.5 sm:text-[10px]"
                 >
                   {found ? found.label : ""}
                 </span>
@@ -129,7 +146,7 @@ export function HeatmapGrid({
 
           {/* Heatmap matrix */}
           <div
-            className={`grid auto-cols-[10px] grid-flow-col grid-rows-7 gap-[2px] sm:auto-cols-[12px] sm:gap-[3px] ${
+            className={`grid auto-cols-[10px] grid-flow-col grid-rows-7 gap-[2px] sm:grid-cols-[repeat(var(--weeks),minmax(0,1fr))] sm:gap-[3px] ${
               loading ? "animate-pulse" : ""
             }`}
           >
@@ -139,7 +156,7 @@ export function HeatmapGrid({
                   return (
                     <span
                       key={`empty-${wIdx}-${dIdx}`}
-                      className="h-[10px] w-[10px] sm:h-[12px] sm:w-[12px]"
+                      className="h-[10px] w-[10px] sm:aspect-square sm:h-auto sm:w-full"
                       aria-hidden="true"
                     />
                   );
@@ -161,7 +178,7 @@ export function HeatmapGrid({
                     onFocus={() => setHoveredDay(day)}
                     onMouseLeave={() => setHoveredDay(null)}
                     style={{ backgroundColor: LEVEL_COLORS[day.level] }}
-                    className="h-[10px] w-[10px] rounded-[2px] border border-black/[0.04] transition-transform hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-fg dark:border-white/[0.05] sm:h-[12px] sm:w-[12px] sm:rounded-[3px]"
+                    className="h-[10px] w-[10px] rounded-[2px] border border-black/[0.04] transition-transform hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-fg dark:border-white/[0.05] sm:aspect-square sm:h-auto sm:w-full sm:rounded-[3px]"
                   />
                 );
               })
