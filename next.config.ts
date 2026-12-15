@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   allowedDevOrigins: getLanDevOrigins(),
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
   },
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",

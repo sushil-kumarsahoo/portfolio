@@ -36,6 +36,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 alt={`${project.title} showcase screenshot`}
                 fill
                 sizes="(max-width: 768px) 100vw, 440px"
+                priority={index < 2}
                 className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
               />
             ) : (
