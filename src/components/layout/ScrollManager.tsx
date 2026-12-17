@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 export const HOME_SCROLL_STORAGE_KEY = "portfolio:home-scroll";
@@ -57,6 +57,23 @@ export function stripHomeUrlHash() {
       window.location.pathname + window.location.search
     );
   }
+}
+
+/** Returns true once `window.scrollY` exceeds `threshold` pixels via a passive scroll listener. */
+export function useScrollThreshold(threshold: number): boolean {
+  const [passed, setPassed] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      const next = window.scrollY > threshold;
+      setPassed((prev) => (prev === next ? prev : next));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [threshold]);
+
+  return passed;
 }
 
 function scrollInstantTo(y: number) {
