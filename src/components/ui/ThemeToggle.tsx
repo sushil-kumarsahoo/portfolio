@@ -17,7 +17,7 @@ function getIsDarkSnapshot() {
 }
 
 function getServerSnapshot() {
-  return false;
+  return true;
 }
 
 let cleanupTimeoutId: ReturnType<typeof setTimeout> | undefined;

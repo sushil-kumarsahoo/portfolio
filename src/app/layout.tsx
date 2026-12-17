@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Inter, Kalam } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
 import { ScrollManager } from "@/components/layout/ScrollManager";
-import { MotionProvider } from "@/components/ui/MotionPrimitives";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,8 +39,11 @@ export const metadata: Metadata = {
     "TypeScript",
     "MongoDB",
     "PostgreSQL",
-    "MCA",
-    "IGIT Sarang",
+    "Backend Engineering",
+    "System Design",
+    "Applied AI",
+    "Docker",
+    "Redis",
   ],
   authors: [{ name: PROFILE.name }],
   openGraph: {
@@ -61,10 +63,10 @@ const themeScript = `
 (function() {
   try {
     var stored = localStorage.getItem('theme');
-    if (stored === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
+    if (stored === 'light') {
       document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
     }
   } catch (e) {}
 })();
@@ -103,17 +105,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${interDisplay.variable} ${kalamSignature.variable}`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${interDisplay.variable} ${kalamSignature.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: scrollResetScript }} />
       </head>
       <body className="min-h-screen antialiased selection:bg-accent-soft">
-        <MotionProvider>
-          <ScrollManager />
-          {children}
-        </MotionProvider>
+        <ScrollManager />
+        {children}
       </body>
     </html>
   );
