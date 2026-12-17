@@ -9,6 +9,7 @@ import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { ExternalLinkPill } from "@/components/ui/ExternalLinkPill";
 import {
   EASE_EDITORIAL,
+  MotionProvider,
   Reveal,
 } from "@/components/ui/MotionPrimitives";
 import { SkillMonoIcon } from "@/components/ui/TechIcons";
@@ -44,7 +45,8 @@ export function ProjectDetailView({
   nextProject,
 }: ProjectDetailViewProps) {
   return (
-    <div className="relative min-h-screen">
+    <MotionProvider>
+      <div className="relative min-h-screen">
       <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-8">
           <Link
@@ -259,5 +261,6 @@ export function ProjectDetailView({
         </nav>
       </main>
     </div>
+    </MotionProvider>
   );
 }
