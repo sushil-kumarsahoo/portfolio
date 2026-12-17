@@ -14,10 +14,15 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { PROFILE, PROJECTS, getGmailComposeUrl } from "@/data/portfolio";
+import {
+  PROFILE,
+  PROJECTS,
+  getGmailComposeUrl,
+  isMobileDevice,
+} from "@/data/portfolio";
 import { stripHomeUrlHash } from "@/components/layout/ScrollManager";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
-import { EASE_EDITORIAL } from "@/components/ui/MotionPrimitives";
+import { EASE_EDITORIAL, MotionProvider } from "@/components/ui/MotionPrimitives";
 import { toggleSiteTheme } from "@/components/ui/ThemeToggle";
 
 interface CommandPaletteProps {
@@ -144,16 +149,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       {
         id: "ext-gmail",
         group: "Links",
-        label: "Send Email via Gmail",
+        label: "Send Email",
         hint: PROFILE.email,
         icon: <Mail className="h-3.5 w-3.5" aria-hidden="true" />,
         action: () => {
           onClose();
-          window.open(
-            getGmailComposeUrl(PROFILE.email),
-            "_blank",
-            "noopener,noreferrer"
-          );
+          if (isMobileDevice()) {
+            window.location.href = `mailto:${PROFILE.email}`;
+          } else {
+            window.open(
+              getGmailComposeUrl(PROFILE.email),
+              "_blank",
+              "noopener,noreferrer"
+            );
+          }
         },
       },
       {
@@ -245,7 +254,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   }, [open, filtered, safeIndex, onClose]);
 
   return (
-    <AnimatePresence>
+    <MotionProvider>
+      <AnimatePresence>
       {open && (
         <m.div
           key="cmd-backdrop"
@@ -323,6 +333,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           </m.div>
         </m.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </MotionProvider>
   );
 }
