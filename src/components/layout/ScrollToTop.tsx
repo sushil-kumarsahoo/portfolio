@@ -1,42 +1,30 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, m, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUp } from "lucide-react";
-import { EASE_EDITORIAL } from "@/components/ui/MotionPrimitives";
+import { useScrollThreshold } from "@/components/layout/ScrollManager";
 
 export function ScrollToTop() {
-  const { scrollY } = useScroll();
-  const [visible, setVisible] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setVisible(latest > 340);
-  });
+  const visible = useScrollThreshold(340);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <m.button
-          key="scroll-to-top"
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Scroll back to top"
-          initial={{ opacity: 0, y: 16, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 16, scale: 0.94 }}
-          transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.985 }}
-          className="btn-tactile no-print fixed right-5 bottom-5 z-40 inline-flex h-9 items-center gap-1.5 rounded-lg bg-surface-elevated/90 px-3.5 text-xs font-medium text-fg backdrop-blur-md sm:right-8 sm:bottom-8"
-        >
-          <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Top</span>
-        </m.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      onClick={scrollToTop}
+      aria-label="Scroll back to top"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      className={`btn-tactile no-print fixed right-5 bottom-5 z-40 inline-flex h-9 items-center gap-1.5 rounded-lg bg-surface-elevated/90 px-3.5 text-xs font-medium text-fg backdrop-blur-md transition-[opacity,transform,box-shadow] duration-200 sm:right-8 sm:bottom-8 ${
+        visible
+          ? "translate-y-0 scale-100 opacity-100"
+          : "pointer-events-none translate-y-4 scale-95 opacity-0"
+      }`}
+    >
+      <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+      <span>Top</span>
+    </button>
   );
 }
