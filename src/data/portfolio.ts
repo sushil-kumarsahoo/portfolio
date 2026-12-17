@@ -71,9 +71,19 @@ export const PROFILE = {
     "Familiar with Docker, Redis, Pub/Sub, and AWS, paired with a strong foundation in C++, Data Structures and Algorithms, and practical problem-solving.",
 };
 
-/** Returns a Gmail web compose URL pre-filled with the recipient address. */
+/** Returns a Gmail compose URL pre-filled with the recipient address. */
 export function getGmailComposeUrl(email: string): string {
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+  return `https://mail.google.com/mail/?to=${encodeURIComponent(email)}&tf=cm`;
+}
+
+/** Detects mobile/touch devices so links can invoke native apps like `mailto:`. */
+export function isMobileDevice(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent
+    ) || window.matchMedia("(pointer: coarse)").matches
+  );
 }
 
 /** Featured projects (each slug automatically creates `/projects/[slug]`) */
