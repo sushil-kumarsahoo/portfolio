@@ -1,11 +1,12 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { useState } from "react";
 import Link from "next/link";
-import { useMotionValueEvent, useScroll } from "framer-motion";
 import { Command, FileText } from "lucide-react";
-import { stripHomeUrlHash } from "@/components/layout/ScrollManager";
+import {
+  stripHomeUrlHash,
+  useScrollThreshold,
+} from "@/components/layout/ScrollManager";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_ITEMS = [
@@ -19,12 +20,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ onOpenCommand }: NavbarProps) {
-  const { scrollY } = useScroll();
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 24);
-  });
+  const isScrolled = useScrollThreshold(24);
 
   const handleSectionClick = (
     event: MouseEvent<HTMLAnchorElement>,
