@@ -1,169 +1,125 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { FileText, Mail, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
-import { CopyButton } from "@/components/ui/CopyButton";
+import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
+import { EmailPill } from "@/components/ui/EmailPill";
 import { ExternalLinkPill } from "@/components/ui/ExternalLinkPill";
-import { EASE_EDITORIAL } from "@/components/ui/MotionPrimitives";
+import { LocalTime } from "@/components/ui/LocalTime";
 import { ProfileAvatar } from "@/components/ui/ProfileAvatar";
 
-function useIstClock() {
-  const [time, setTime] = useState<string>("");
+const MOBILE_SUMMARY =
+  "I build full-stack web applications with a focus on backend engineering and applied AI. I enjoy designing scalable APIs, exploring system design and concurrency, and shipping reliable, production-oriented software.";
 
-  useEffect(() => {
-    const formatIst = () =>
-      new Intl.DateTimeFormat("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(new Date());
+const DESKTOP_HIGHLIGHTS = [
+  "Backend Engineering and Full-Stack Development",
+  "Applied AI",
+] as const;
 
-    const immediate = setTimeout(() => setTime(formatIst()), 0);
-    const timer = setInterval(() => setTime(formatIst()), 30_000);
+const MOBILE_HIGHLIGHTS = ["backend engineering", "applied AI"] as const;
 
-    return () => {
-      clearTimeout(immediate);
-      clearInterval(timer);
-    };
-  }, []);
+function HighlightedText({
+  text,
+  phrases,
+}: {
+  text: string;
+  phrases: readonly string[];
+}) {
+  const pattern = new RegExp(`(${phrases.join("|")})`, "g");
+  const highlightSet = new Set<string>(phrases);
 
-  return time;
+  return (
+    <>
+      {text.split(pattern).map((part, index) =>
+        highlightSet.has(part) ? (
+          <strong key={`${index}-${part}`} className="font-semibold text-fg">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+function LocationInfo({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <div
+      className={
+        mobile
+          ? "mt-1 flex flex-wrap items-center gap-x-1 font-mono text-[10px] leading-tight text-fg-faint sm:hidden"
+          : "hidden font-mono text-xs text-fg-faint sm:flex sm:flex-col sm:items-end sm:gap-0.5 sm:text-right"
+      }
+    >
+      <span className="inline-flex items-center gap-1 text-fg-muted">
+        <MapPin
+          className={mobile ? "h-2.5 w-2.5 shrink-0" : "h-3 w-3 shrink-0"}
+          aria-hidden="true"
+        />
+        <span>{PROFILE.location}</span>
+      </span>
+      <LocalTime prefix={mobile ? "· " : undefined} />
+    </div>
+  );
 }
 
 export function Hero() {
-  const istTime = useIstClock();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const parallaxOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
-
   return (
     <section
-      ref={sectionRef}
       id="home"
-      className="relative overflow-hidden border-b border-border pt-12 pb-12 sm:pt-16 sm:pb-14"
+      className="relative overflow-hidden border-b border-border pt-4 pb-5 sm:pt-10 sm:pb-9"
     >
-      <motion.div style={{ y: parallaxY, opacity: parallaxOpacity }}>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
-          className="mb-7 flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-fg-muted">
-            <span className="relative flex h-2 w-2">
-              <span className="bg-status absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" />
-              <span className="bg-status relative inline-flex h-2 w-2 rounded-full" />
-            </span>
-            <span>{PROFILE.availability}</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-fg-faint">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{PROFILE.location}</span>
-            {istTime && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">
-                  {istTime} {PROFILE.timezoneLabel}
-                </span>
-              </>
-            )}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.06, ease: EASE_EDITORIAL }}
-          className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6"
-        >
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex items-center gap-3.5 sm:gap-5">
           <ProfileAvatar size="lg" priority />
 
           <div>
-            <h1 className="text-3xl font-semibold tracking-[-0.03em] text-fg sm:text-5xl sm:leading-[1.08]">
+            <h1 className="font-display text-[20px] font-medium leading-[1.2] tracking-[-0.025em] text-fg sm:text-[30px] sm:leading-[1.15]">
               {PROFILE.name}
             </h1>
-            <p className="mt-2 font-mono text-sm text-fg-muted sm:text-base">
-              {PROFILE.role}
+            <p className="mt-0.5 text-xs text-fg-muted sm:mt-1 sm:text-[15px]">
+              {PROFILE.age} · {PROFILE.role}
             </p>
+            <LocationInfo mobile />
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12, ease: EASE_EDITORIAL }}
-        >
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg-muted sm:text-[17px]">
-            {PROFILE.summary}
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-fg-faint sm:text-[15px]">
-            {PROFILE.secondarySummary}
-          </p>
-        </motion.div>
+        <LocationInfo />
+      </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18, ease: EASE_EDITORIAL }}
-          className="mt-8 space-y-5"
-        >
-          <div className="flex flex-wrap items-center gap-2.5">
-            <CopyButton
-              value={PROFILE.email}
-              label={PROFILE.email}
-              copiedLabel="Email copied"
-              fallbackHref={`mailto:${PROFILE.email}`}
-              icon={
-                <Mail
-                  className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:scale-105 group-hover:text-fg"
-                  aria-hidden="true"
-                />
-              }
-              variant="primary"
-            />
+      <p className="mt-3.5 text-[12.5px] leading-[1.65] text-fg-muted sm:mt-4 sm:text-[15px] sm:leading-[1.7]">
+        <span className="sm:hidden">
+          <HighlightedText text={MOBILE_SUMMARY} phrases={MOBILE_HIGHLIGHTS} />
+        </span>
+        <span className="hidden sm:inline">
+          <HighlightedText text={PROFILE.summary} phrases={DESKTOP_HIGHLIGHTS} />
+        </span>
+      </p>
 
-            <Link
-              href="/resume"
-              className="btn-tactile group inline-flex h-9 items-center gap-2 rounded-[10px] px-4 text-[13px] font-medium text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-10 sm:text-sm"
-            >
-              <FileText
-                className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-200 group-hover:scale-105 group-hover:text-fg"
-                aria-hidden="true"
-              />
-              <span>Read CV</span>
-            </Link>
-          </div>
+      <div className="mt-4 flex flex-nowrap items-center gap-1.5 sm:mt-5 sm:flex-wrap sm:gap-2.5">
+        <ExternalLinkPill
+          href={PROFILE.github}
+          label="GitHub"
+          size="sm"
+          icon={<GitHubIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />}
+        />
 
-          <div>
-            <p className="mb-2 text-xs font-medium text-fg-muted">Socials</p>
-            <div className="flex flex-wrap items-center gap-2">
-              <ExternalLinkPill
-                href={PROFILE.github}
-                label="GitHub"
-                size="sm"
-                icon={<GitHubIcon className="h-3.5 w-3.5" />}
-              />
+        <ExternalLinkPill
+          href={PROFILE.linkedin}
+          label="LinkedIn"
+          size="sm"
+          icon={<LinkedInIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />}
+        />
 
-              <ExternalLinkPill
-                href={PROFILE.linkedin}
-                label="LinkedIn"
-                size="sm"
-                icon={<LinkedInIcon className="h-3.5 w-3.5" />}
-              />
-            </div>
-          </div>
-        </motion.div>
-      </motion.div>
+        <ExternalLinkPill
+          href={PROFILE.x}
+          label="X"
+          ariaLabel="Open X profile (@sushilbuilds)"
+          size="sm"
+          icon={<XIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />}
+        />
+
+        <EmailPill email={PROFILE.email} />
+      </div>
     </section>
   );
 }
